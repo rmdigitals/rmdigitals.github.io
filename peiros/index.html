@@ -418,8 +418,11 @@ textarea.in{resize:none;min-height:70px}
 .f-img{position:relative;cursor:zoom-in}
 .f-img>*{transition:transform .6s var(--ease)}
 .f-img.zoom>*{transform:scale(1.6)}
-.f-body>*:not(.f-img){opacity:0;transform:translateY(10px);animation:entra .5s var(--ease) forwards}
-.f-body>*:nth-child(2){animation-delay:.12s}.f-body>*:nth-child(3){animation-delay:.18s}.f-body>*:nth-child(4){animation-delay:.24s}.f-body>*:nth-child(n+5){animation-delay:.3s}
+.f-body.abre>*:not(.f-img){opacity:0;transform:translateY(10px);animation:entra .5s var(--ease) forwards}
+.opt.toque{animation:toque .34s var(--ease)}@keyframes toque{40%{transform:scale(.97)}75%{transform:scale(1.015)}}
+.opt.toque .ck{animation:brinca .36s var(--ease)}
+#fAdd.late span:last-child{display:inline-block;animation:brinca .36s var(--ease)}
+.f-body.abre>*:nth-child(2){animation-delay:.12s}.f-body.abre>*:nth-child(3){animation-delay:.18s}.f-body.abre>*:nth-child(4){animation-delay:.24s}.f-body.abre>*:nth-child(n+5){animation-delay:.3s}
 @keyframes entra{to{opacity:1;transform:none}}
 @media(min-width:760px){
   .sheet#ficha{inset:0;margin:auto;height:max-content;width:min(560px,92vw);border-radius:24px;border:1px solid var(--line2);transform:scale(.92);opacity:0;pointer-events:none;transition:transform .4s var(--ease),opacity .3s;max-height:88vh}
@@ -766,6 +769,7 @@ function abrirFicha(n, desde) {
   F = { it: it, q: 1, sel: (it.opciones || []).map(function () { return -1; }), ext: (it.extras || []).map(function () { return false; }) };
   pintarFicha(); abrir("ficha");
   $("fBody").scrollTop = 0;
+  var fb = $("fBody"); fb.classList.remove("abre"); void fb.offsetWidth; fb.classList.add("abre"); clearTimeout(fb._t); fb._t = setTimeout(function () { fb.classList.remove("abre"); }, 1000);
   if (desde && !QUIETO) crecer(desde, it);
 }
 /* la foto "vuela" desde la tarjeta hasta la ficha */
@@ -806,8 +810,9 @@ function fUnit() {
   (F.it.extras || []).forEach(function (x, xi) { if (F.ext[xi]) u += x.x; });
   return u;
 }
-function fSel(g, c) { F.sel[g] = c; var y = $("fBody").scrollTop; pintarFicha(); $("fBody").scrollTop = y; }
-function fExt(x) { F.ext[x] = !F.ext[x]; var y = $("fBody").scrollTop; pintarFicha(); $("fBody").scrollTop = y; }
+function toque(b) { if (b) b.classList.add("toque"); var a = $("fAdd"); a.classList.remove("late"); void a.offsetWidth; a.classList.add("late"); }
+function fSel(g, c) { F.sel[g] = c; var y = $("fBody").scrollTop; pintarFicha(); $("fBody").scrollTop = y; var gr = $("fBody").querySelectorAll(".grp")[g]; toque(gr && gr.querySelectorAll(".opt")[c]); }
+function fExt(x) { F.ext[x] = !F.ext[x]; var y = $("fBody").scrollTop; pintarFicha(); $("fBody").scrollTop = y; toque($("fBody").querySelectorAll(".opt.multi")[x]); }
 function fQty(d) { F.q = Math.max(1, F.q + d); pintarFicha(); }
 function fAgregar() {
   if (!F.sel.every(function (s) { return s > -1; })) return;
