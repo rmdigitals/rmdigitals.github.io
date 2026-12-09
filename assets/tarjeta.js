@@ -98,6 +98,13 @@
     });
   });
   $$("[data-qr]").forEach(function (b) { b.addEventListener("click", function () { abrir("hoja-qr"); }); });
+  /* agenda externa (Google Calendar u otra) */
+  $$("[data-agenda-ext]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = $("#hoja-ext iframe"); if (f && !f.getAttribute("src")) f.setAttribute("src", f.dataset.src);
+      abrir("hoja-ext");
+    });
+  });
 
   /* ---------- fotos ---------- */
   var visor = $(".foto-grande");
