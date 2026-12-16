@@ -531,6 +531,13 @@ html[data-estilo="calma"] {
 .frente { display: flex; flex-direction: column; justify-content: space-between; padding: 22px 22px 20px; text-align: left; color: #fff;
   background: linear-gradient(135deg, #2c2e31 0%, #1b1c1e 50%, #111213 100%); }
 .frente::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px); pointer-events: none; }
+.frente.con-imagen { background: #0d0d0e; }
+.t-imagen { position: absolute; right: -6%; top: 50%; width: 72%; transform: translateY(-58%); object-fit: contain; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%), linear-gradient(180deg, transparent 0%, #000 18%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 38%), linear-gradient(180deg, transparent 0%, #000 18%, #000 80%, transparent 100%); mask-composite: intersect; }
+.frente.con-imagen > div { position: relative; z-index: 1; }
+.frente.con-imagen .t-centro h1, .frente.con-imagen .t-centro p { text-shadow: 0 2px 12px rgba(0,0,0,.85); }
+.frente.con-imagen .t-centro h1 { max-width: 72%; }
 .t-arriba { display: flex; justify-content: space-between; align-items: center; }
 .t-marca { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; border: 2px solid var(--acento); color: var(--acento); font-weight: 800; font-size: 16px; overflow: hidden; }
 .t-marca img { width: 100%; height: 100%; object-fit: cover; }
@@ -680,3 +687,13 @@ html[data-estilo="despacho"] { --texto: #17171a; --suave: rgba(23,23,26,.66); --
 [data-estilo="despacho"] .dia-op[aria-pressed="true"], [data-estilo="despacho"] .hora[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
 [data-estilo="despacho"] .op[aria-pressed="true"] { border-color: var(--acento); background: rgba(123,31,44,.06); }
 .hero-tarjeta > .hero-fondo { position: absolute; z-index: 0; }
+/* variantes de frente */
+.oculto-visual { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.frente.te-elegante .t-centro h1 { font-family: "Montserrat", var(--f); font-weight: 500; font-size: clamp(14px, 4vw, 16px); line-height: 1.35; letter-spacing: .2em; text-transform: uppercase; }
+.frente[class*="te-"] .t-centro { margin-top: auto; padding-bottom: 12px; }
+.frente[class*="te-"] .t-centro p { color: #fff; margin-top: 10px; font-size: 10.5px; line-height: 1.6; letter-spacing: .16em; opacity: .92; }
+.frente.te-logo .t-marca.logo-ancho img { height: 92px; max-width: 220px; }
+.tarjeta-3d.frente-img { aspect-ratio: 1360 / 765; }
+.frente-img .frente { padding: 0; background: #0d0d0e; }
+.frente-img .frente::before { display: none; }
+.t-frente { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
