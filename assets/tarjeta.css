@@ -206,6 +206,14 @@ button.servicio:active, a.servicio:active { transform: scale(.985); }
 .galeria img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 @media (hover: hover) { .galeria button:hover img { transform: scale(1.05); } }
 
+/* videos */
+.videos { display: grid; gap: 12px; }
+.videos.varios { grid-auto-flow: column; grid-auto-columns: 88%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -22px; padding: 0 22px; }
+.videos::-webkit-scrollbar { display: none; }
+.videos figure { margin: 0; scroll-snap-align: start; border-radius: 20px; overflow: hidden; background: var(--panel); border: 1px solid var(--linea, rgba(255,255,255,.08)); }
+.videos video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.videos figcaption { padding: 12px 16px; font-size: 14px; font-weight: 600; }
+
 /* equipo */
 .equipo { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .persona { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; background: var(--panel); border: 1px solid var(--linea); }
