@@ -109,10 +109,9 @@
   /* ---------- fotos ---------- */
   var visor = $(".foto-grande");
   function cerrarFoto() { if (visor) visor.classList.remove("abierta"); }
-  $$(".galeria button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      $("img", visor).src = $("img", b).src; visor.classList.add("abierta");
-    });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".galeria button");
+    if (b && visor) { $("img", visor).src = $("img", b).src; visor.classList.add("abierta"); }
   });
   if (visor) visor.addEventListener("click", cerrarFoto);
 

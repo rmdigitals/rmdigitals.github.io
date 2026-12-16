@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0e">
+<title>Panel · RM Digitals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --fondo: #0c0c0e; --panel: #16161a; --panel2: #1e1e23; --linea: rgba(255,255,255,.08); --texto: #f4f4f6; --suave: rgba(244,244,246,.62); --tenue: rgba(244,244,246,.4); --acento: #e3261c; --sobre: #fff; --ok: #34c77b; --r: 18px; --ease: cubic-bezier(.2,.8,.2,1); }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--fondo); color: var(--texto); font-family: Manrope, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+body { min-height: 100dvh; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+[hidden] { display: none !important; }
+.envoltura { max-width: 640px; margin: 0 auto; padding: 0 16px calc(120px + env(safe-area-inset-bottom)); }
+
+/* login */
+.login { min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+.login form { width: 100%; max-width: 380px; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; font-size: 15px; }
+.marca i { width: 30px; height: 30px; border-radius: 9px; background: var(--texto); color: var(--fondo); display: grid; place-items: center; font-style: normal; font-size: 12px; letter-spacing: 0; }
+.login h1 { font-size: 30px; letter-spacing: -.035em; line-height: 1.1; margin: 34px 0 8px; }
+.login p { color: var(--suave); font-size: 15px; line-height: 1.5; margin-bottom: 26px; }
+.campo { display: block; margin-bottom: 14px; }
+.campo span { display: block; font-size: 13px; font-weight: 700; color: var(--suave); margin-bottom: 7px; }
+.input { width: 100%; background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 14px 15px; font-size: 16px; outline: none; transition: border-color .2s, background .2s; }
+.input:focus { border-color: rgba(255,255,255,.35); background: var(--panel2); }
+textarea.input { resize: vertical; min-height: 64px; line-height: 1.4; }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; border-radius: 999px; background: var(--acento); color: var(--sobre); font-weight: 800; font-size: 15.5px; transition: transform .15s var(--ease), opacity .2s; }
+.boton:active { transform: scale(.97); }
+.boton[disabled] { opacity: .45; pointer-events: none; }
+.boton.ancho { width: 100%; }
+.boton.sec { background: var(--panel2); color: var(--texto); border: 1px solid var(--linea); }
+.error { color: #ff7a70; font-size: 14px; font-weight: 600; min-height: 20px; margin: 4px 0 12px; }
+.ayuda { display: block; text-align: center; margin-top: 18px; color: var(--tenue); font-size: 13.5px; text-decoration: none; }
+.ayuda b { color: var(--suave); }
+
+/* cabecera */
+.cab { position: sticky; top: 0; z-index: 20; background: rgba(12,12,14,.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--linea); }
+.cab .envoltura { padding-bottom: 0; display: flex; align-items: center; justify-content: space-between; height: 62px; }
+.cab-der { display: flex; gap: 6px; }
+.chip { height: 36px; padding: 0 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--linea); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--texto); }
+.hola { padding: 28px 0 6px; }
+.hola small { color: var(--suave); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.hola h1 { font-size: 28px; letter-spacing: -.035em; line-height: 1.1; margin-top: 6px; }
+
+/* bloques */
+.bloque { background: var(--panel); border: 1px solid var(--linea); border-radius: 24px; padding: 20px 18px; margin-top: 16px; }
+.bloque-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.bloque h2 { font-size: 18px; letter-spacing: -.02em; }
+.cuenta { color: var(--tenue); font-size: 13px; font-weight: 700; }
+.bloque > p { color: var(--suave); font-size: 13.5px; line-height: 1.45; margin-bottom: 16px; }
+
+.frente { position: relative; aspect-ratio: 1360 / 765; border-radius: 16px; overflow: hidden; background: var(--panel2); border: 1px solid var(--linea); }
+.frente img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frente .boton { position: absolute; right: 12px; bottom: 12px; height: 42px; font-size: 14px; padding: 0 16px; box-shadow: 0 10px 30px -8px rgba(0,0,0,.7); }
+
+/* productos */
+.prod { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--linea); }
+.prod:first-of-type { border-top: 0; padding-top: 4px; }
+.prod-foto { position: relative; width: 84px; height: 84px; border-radius: 14px; overflow: hidden; background: var(--panel2); border: 1px dashed rgba(255,255,255,.18); display: grid; place-items: center; color: var(--tenue); font-size: 12px; font-weight: 700; text-align: center; line-height: 1.2; }
+.prod-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.prod-foto em { position: absolute; left: 6px; bottom: 6px; font-style: normal; font-size: 10.5px; font-weight: 800; background: rgba(0,0,0,.65); color: #fff; padding: 3px 7px; border-radius: 99px; }
+.prod-campos { display: grid; gap: 8px; min-width: 0; }
+.prod-campos .input { padding: 10px 12px; font-size: 15px; border-radius: 12px; }
+.prod-fila { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.precio { position: relative; }
+.precio::before { content: "$"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--tenue); font-weight: 700; }
+.precio .input { padding-left: 24px; }
+.acc { display: flex; gap: 4px; }
+.mini { width: 36px; height: 38px; border-radius: 11px; background: var(--panel2); border: 1px solid var(--linea); display: grid; place-items: center; }
+.mini svg { width: 17px; height: 17px; }
+.mini.borrar { color: #ff7a70; }
+.mini[disabled] { opacity: .3; pointer-events: none; }
+.agregar { width: 100%; margin-top: 10px; height: 50px; border-radius: 14px; border: 1px dashed rgba(255,255,255,.22); color: var(--texto); font-weight: 800; font-size: 14.5px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background .2s; }
+.agregar:active { background: var(--panel2); }
+
+/* fotos */
+.rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cuadro { position: relative; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--panel2); }
+.cuadro img, .cuadro video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cuadro .quitar { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.66); color: #fff; display: grid; place-items: center; backdrop-filter: blur(6px); }
+.cuadro .mover { position: absolute; bottom: 6px; left: 6px; right: 6px; display: flex; justify-content: space-between; }
+.cuadro .mover button { width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; display: grid; place-items: center; }
+.cuadro .mover button[disabled] { visibility: hidden; }
+.cuadro svg { width: 14px; height: 14px; }
+
+/* videos */
+.vid { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--linea); }
+.vid:first-of-type { border-top: 0; padding-top: 0; }
+.vid .cuadro { aspect-ratio: 16 / 9; }
+.vid .acc { margin-top: 8px; }
+
+/* subida */
+.subiendo { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.55); font-size: 12px; font-weight: 800; color: #fff; }
+.subiendo::before { content: ""; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.25); border-top-color: #fff; animation: gira .8s linear infinite; margin-bottom: 30px; position: absolute; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* barra publicar */
+.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--fondo) 55%, transparent); }
+.barra-in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 12px; background: var(--panel2); border: 1px solid var(--linea); border-radius: 999px; padding: 7px 7px 7px 18px; box-shadow: 0 20px 50px -15px rgba(0,0,0,.8); }
+.estado { flex: 1; font-size: 13.5px; font-weight: 700; color: var(--suave); display: flex; align-items: center; gap: 8px; min-width: 0; }
+.estado i { width: 8px; height: 8px; border-radius: 50%; background: var(--tenue); flex: none; }
+.estado.pendiente i { background: #ffb020; box-shadow: 0 0 0 4px rgba(255,176,32,.15); }
+.estado.listo i { background: var(--ok); box-shadow: 0 0 0 4px rgba(52,199,123,.15); }
+.barra .boton { height: 46px; font-size: 14.5px; }
+
+.aviso { position: fixed; left: 50%; top: 76px; transform: translate(-50%, -20px); opacity: 0; z-index: 40; background: var(--texto); color: var(--fondo); font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 999px; transition: .35s var(--ease); pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
+.aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+.cargando { min-height: 100dvh; display: grid; place-items: center; color: var(--tenue); font-weight: 700; }
+.demo-cinta { background: #ffb020; color: #1a1205; text-align: center; font-size: 12.5px; font-weight: 800; padding: 7px; }
+@media (hover: hover) { .chip:hover, .mini:hover { border-color: rgba(255,255,255,.25); } .agregar:hover { background: var(--panel2); } }
+</style>
+</head>
+<body>
+<div id="cargando" class="cargando">Cargando…</div>
+
+<section id="v-login" class="login" hidden>
+  <form id="f-login" novalidate>
+    <div class="marca"><i>RM</i>RM Digitals</div>
+    <h1>Panel de tu tarjeta</h1>
+    <p>Entra para cambiar tus fotos, videos y productos. Los cambios se ven en tu tarjeta al instante.</p>
+    <label class="campo"><span>Correo</span><input class="input" id="correo" type="email" autocomplete="email" inputmode="email" required></label>
+    <label class="campo"><span>Contraseña</span><input class="input" id="clave" type="password" autocomplete="current-password" required></label>
+    <div class="error" id="e-login"></div>
+    <button class="boton ancho" id="b-entrar">Entrar</button>
+    <a class="ayuda" id="ayuda" target="_blank" rel="noopener">¿Olvidaste tu contraseña? <b>Escríbenos por WhatsApp</b></a>
+  </form>
+</section>
+
+<section id="v-panel" hidden>
+  <div id="cinta-demo" class="demo-cinta" hidden>Modo demostración · los cambios no se guardan</div>
+  <header class="cab"><div class="envoltura">
+    <div class="marca"><i>RM</i>Panel</div>
+    <div class="cab-der"><a class="chip" id="ver-tarjeta" target="_blank" rel="noopener">Ver tarjeta ↗</a><button class="chip" id="salir">Salir</button></div>
+  </div></header>
+
+  <main class="envoltura">
+    <div class="hola"><small>Tu tarjeta digital</small><h1 id="nombre-negocio"></h1></div>
+
+    <section class="bloque">
+      <div class="bloque-cab"><h2>Imagen de la tarjeta</h2></div>
+      <p>Es lo primero que ven tus clientes. Usa una imagen horizontal (como 1360 × 765).</p>
+      <div class="frente" id="frente"><img alt="Frente de la tarjeta"><button class="boton" id="cambiar-frente">Cambiar imagen</button></div>
+    </section>
+
+    <section class="bloque">
+      <div class="bloque-cab"><h2>Productos</h2><span class="cuenta" id="c-prod"></span></div>
+      <p>Agrega, edita o quita productos. El precio es opcional: si lo dejas vacío, el botón dice “Cotizar”.</p>
+      <div id="productos"></div>
+      <button class="agregar" id="agregar-prod">＋ Agregar producto</button>
+    </section>
+
+    <section class="bloque">
+      <div class="bloque-cab"><h2>Fotos</h2><span class="cuenta" id="c-fotos"></span></div>
+      <p>Las fotos de tu galería. Usa las flechas para cambiar el orden.</p>
+      <div class="rejilla" id="fotos"></div>
+      <button class="agregar" id="agregar-fotos">＋ Agregar fotos</button>
+    </section>
+
+    <section class="bloque">
+      <div class="bloque-cab"><h2>Videos</h2><span class="cuenta" id="c-vid"></span></div>
+      <p>Videos de hasta 50 MB (unos 30–60 segundos). Si pesa más, recórtalo antes de subirlo.</p>
+      <div id="videos"></div>
+      <button class="agregar" id="agregar-video">＋ Agregar video</button>
+    </section>
+  </main>
+
+  <div class="barra"><div class="barra-in">
+    <div class="estado listo" id="estado"><i></i><span>Todo publicado</span></div>
+    <button class="boton" id="publicar" disabled>Publicar cambios</button>
+  </div></div>
+</section>
+
+<div class="aviso" id="aviso"></div>
+<input type="file" id="archivo" hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = {"url":"https://pxebfzjjevmgnybbocwb.supabase.co","anon":"sb_publishable_f2UMIpLUlqYvVD38dD1COQ_wX9gbGr0","wa":"526673473354","base":"https://rmdigitals.com"};
+  var DEMO = /[?&]demo=1/.test(location.search) || !CFG.url;
+  var BASE_TARJETAS = CFG.base || "https://rmdigitals.com";
+  var sb = DEMO ? null : window.supabase.createClient(CFG.url, CFG.anon);
+  var $ = function (s) { return document.querySelector(s); };
+  var IC = {
+    arriba: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+    abajo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
+    izq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    der: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    bote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'
+  };
+
+  var slug = null, datos = null, original = "", porBorrar = [], subiendo = 0;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function vista(id) { ["cargando", "v-login", "v-panel"].forEach(function (v) { document.getElementById(v).hidden = v !== id; }); }
+  var tAviso; function aviso(t) { var a = $("#aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(tAviso); tAviso = setTimeout(function () { a.classList.remove("ver"); }, 2600); }
+
+  $("#ayuda").href = "https://wa.me/" + (CFG.wa || "") + "?text=" + encodeURIComponent("Hola, olvidé mi contraseña del panel de mi tarjeta digital.");
+
+  /* ---------- sesión ---------- */
+  async function iniciar() {
+    if (DEMO) { $("#cinta-demo").hidden = false; return abrir(null); }
+    var r = await sb.auth.getSession();
+    if (r.data.session) abrir(r.data.session); else vista("v-login");
+  }
+  $("#f-login").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var b = $("#b-entrar"); b.disabled = true; b.textContent = "Entrando…"; $("#e-login").textContent = "";
+    var r = await sb.auth.signInWithPassword({ email: $("#correo").value.trim(), password: $("#clave").value });
+    b.disabled = false; b.textContent = "Entrar";
+    if (r.error) { $("#e-login").textContent = "Correo o contraseña incorrectos."; return; }
+    abrir(r.data.session);
+  });
+  $("#salir").addEventListener("click", async function () {
+    if (sucio() && !confirmar()) return;
+    if (!DEMO) await sb.auth.signOut();
+    location.reload();
+  });
+  function confirmar() { return window.confirm("Tienes cambios sin publicar. ¿Salir de todos modos?"); }
+
+  async function abrir(sesion) {
+    vista("cargando");
+    var fila;
+    if (DEMO) fila = { slug: "demo", nombre: "Autopartes Autotronic", datos: DEMO_DATOS };
+    else {
+      var ed = await sb.from("editores").select("slug").limit(1);
+      if (ed.error || !ed.data.length) { await sb.auth.signOut(); vista("v-login"); $("#e-login").textContent = "Tu cuenta aún no tiene una tarjeta asignada. Escríbenos por WhatsApp."; return; }
+      var t = await sb.from("tarjetas").select("slug,nombre,datos").eq("slug", ed.data[0].slug).single();
+      if (t.error) { vista("v-login"); $("#e-login").textContent = "No se pudo cargar tu tarjeta. Intenta de nuevo."; return; }
+      fila = t.data;
+    }
+    slug = fila.slug; datos = fila.datos || {};
+    datos.productos = datos.productos || []; datos.galeria = datos.galeria || []; datos.videos = datos.videos || [];
+    if (datos.acento) { document.documentElement.style.setProperty("--acento", datos.acento); }
+    original = JSON.stringify(datos);
+    $("#nombre-negocio").textContent = fila.nombre;
+    $("#ver-tarjeta").href = BASE_TARJETAS.replace(/\/$/, "") + "/" + (DEMO ? "autotronic" : slug) + "/";
+    pintar(); vista("v-panel");
+  }
+
+  /* ---------- estado ---------- */
+  function sucio() { return JSON.stringify(datos) !== original; }
+  function estado() {
+    var s = $("#estado"), b = $("#publicar");
+    if (subiendo) { s.className = "estado pendiente"; s.lastChild.textContent = "Subiendo archivo…"; b.disabled = true; return; }
+    if (sucio()) { s.className = "estado pendiente"; s.lastChild.textContent = "Cambios sin publicar"; b.disabled = false; }
+    else { s.className = "estado listo"; s.lastChild.textContent = "Todo publicado"; b.disabled = true; }
+  }
+  window.addEventListener("beforeunload", function (e) { if (datos && sucio()) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* ---------- pintar ---------- */
+  function pintar() {
+    $("#frente img").src = datos.tarjetaFrente || "";
+    pintarProductos(); pintarFotos(); pintarVideos(); estado();
+  }
+  function pintarProductos() {
+    var P = datos.productos;
+    $("#c-prod").textContent = P.length + (P.length === 1 ? " producto" : " productos");
+    $("#productos").innerHTML = P.map(function (p, i) {
+      return '<div class="prod" data-i="' + i + '">' +
+        '<button class="prod-foto" data-acc="foto" aria-label="Cambiar foto">' + (p.foto ? '<img src="' + esc(p.foto) + '" alt=""><em>Cambiar</em>' : "＋<br>Foto") + "</button>" +
+        '<div class="prod-campos">' +
+          '<input class="input" data-campo="n" placeholder="Nombre del producto" value="' + esc(p.n) + '" maxlength="60">' +
+          '<textarea class="input" data-campo="d" placeholder="Descripción corta (opcional)" maxlength="140" rows="2">' + esc(p.d) + "</textarea>" +
+          '<div class="prod-fila"><div class="precio"><input class="input" data-campo="p" inputmode="decimal" placeholder="Precio" value="' + (p.p == null ? "" : esc(p.p)) + '"></div>' +
+          '<div class="acc"><button class="mini" data-acc="arriba" aria-label="Subir"' + (i === 0 ? " disabled" : "") + ">" + IC.arriba + '</button><button class="mini" data-acc="abajo" aria-label="Bajar"' + (i === P.length - 1 ? " disabled" : "") + ">" + IC.abajo + '</button><button class="mini borrar" data-acc="borrar" aria-label="Quitar">' + IC.bote + "</button></div></div>" +
+        "</div></div>";
+    }).join("");
+  }
+  function pintarFotos() {
+    var G = datos.galeria;
+    $("#c-fotos").textContent = G.length + (G.length === 1 ? " foto" : " fotos");
+    $("#fotos").innerHTML = G.map(function (u, i) {
+      return '<div class="cuadro" data-i="' + i + '"><img src="' + esc(u) + '" alt="" loading="lazy"><button class="quitar" data-acc="quitar" aria-label="Quitar foto">' + IC.x + '</button><div class="mover"><button data-acc="izq" aria-label="Mover antes"' + (i === 0 ? " disabled" : "") + ">" + IC.izq + '</button><button data-acc="der" aria-label="Mover después"' + (i === G.length - 1 ? " disabled" : "") + ">" + IC.der + "</button></div></div>";
+    }).join("");
+  }
+  function pintarVideos() {
+    var V = datos.videos;
+    $("#c-vid").textContent = V.length + (V.length === 1 ? " video" : " videos");
+    $("#videos").innerHTML = V.map(function (v, i) {
+      return '<div class="vid" data-i="' + i + '"><div class="cuadro"><video src="' + esc(v.src) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' preload="none" muted playsinline></video></div>' +
+        '<div><input class="input" data-campo="titulo" placeholder="Título (opcional)" value="' + esc(v.titulo) + '" maxlength="60" style="padding:10px 12px;font-size:15px;border-radius:12px">' +
+        '<div class="acc"><button class="mini" data-acc="arriba" aria-label="Subir"' + (i === 0 ? " disabled" : "") + ">" + IC.arriba + '</button><button class="mini" data-acc="abajo" aria-label="Bajar"' + (i === V.length - 1 ? " disabled" : "") + ">" + IC.abajo + '</button><button class="mini borrar" data-acc="borrar" aria-label="Quitar video">' + IC.bote + "</button></div></div></div>";
+    }).join("");
+  }
+
+  function mover(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+  function marcarBorrado(u) { if (u && CFG.url && u.indexOf(CFG.url) === 0) porBorrar.push(u); }
+
+  /* ---------- eventos: productos ---------- */
+  $("#productos").addEventListener("input", function (e) {
+    var c = e.target.dataset.campo; if (!c) return;
+    var p = datos.productos[+e.target.closest(".prod").dataset.i];
+    if (c === "p") { var v = e.target.value.replace(/[^\d.]/g, ""); p.p = v === "" ? null : Number(v); }
+    else p[c] = e.target.value;
+    estado();
+  });
+  $("#productos").addEventListener("click", async function (e) {
+    var b = e.target.closest("[data-acc]"); if (!b) return;
+    var i = +b.closest(".prod").dataset.i, P = datos.productos, acc = b.dataset.acc;
+    if (acc === "arriba") mover(P, i, -1);
+    else if (acc === "abajo") mover(P, i, 1);
+    else if (acc === "borrar") { if (!window.confirm("¿Quitar “" + (P[i].n || "este producto") + "”?")) return; marcarBorrado(P[i].foto); P.splice(i, 1); }
+    else if (acc === "foto") {
+      var f = await elegir("image/*"); if (!f) return;
+      var url = await subirImagen(f[0], b, 1000); if (!url) return;
+      marcarBorrado(P[i].foto); P[i].foto = url;
+    }
+    pintarProductos(); estado();
+  });
+  $("#agregar-prod").addEventListener("click", function () {
+    datos.productos.push({ n: "", d: "", p: null, foto: "" });
+    pintarProductos(); estado();
+    var ult = $("#productos").lastElementChild; ult.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function () { ult.querySelector("[data-campo=n]").focus(); }, 350);
+  });
+
+  /* ---------- eventos: fotos ---------- */
+  $("#fotos").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-acc]"); if (!b) return;
+    var i = +b.closest(".cuadro").dataset.i, G = datos.galeria;
+    if (b.dataset.acc === "izq") mover(G, i, -1);
+    else if (b.dataset.acc === "der") mover(G, i, 1);
+    else if (b.dataset.acc === "quitar") { if (!window.confirm("¿Quitar esta foto?")) return; marcarBorrado(G[i]); G.splice(i, 1); }
+    pintarFotos(); estado();
+  });
+  $("#agregar-fotos").addEventListener("click", async function () {
+    var fs = await elegir("image/*", true); if (!fs) return;
+    for (var k = 0; k < fs.length; k++) {
+      var ph = document.createElement("div"); ph.className = "cuadro"; ph.innerHTML = '<div class="subiendo">Subiendo</div>'; $("#fotos").appendChild(ph);
+      var url = await subirImagen(fs[k], null, 1600);
+      ph.remove(); if (url) { datos.galeria.push(url); pintarFotos(); estado(); }
+    }
+  });
+
+  /* ---------- eventos: frente ---------- */
+  $("#cambiar-frente").addEventListener("click", async function () {
+    var f = await elegir("image/*"); if (!f) return;
+    var url = await subirImagen(f[0], $("#frente"), 2000); if (!url) return;
+    marcarBorrado(datos.tarjetaFrente); datos.tarjetaFrente = url; pintar();
+  });
+
+  /* ---------- eventos: videos ---------- */
+  $("#videos").addEventListener("input", function (e) { if (e.target.dataset.campo !== "titulo") return; datos.videos[+e.target.closest(".vid").dataset.i].titulo = e.target.value; estado(); });
+  $("#videos").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-acc]"); if (!b) return;
+    var i = +b.closest(".vid").dataset.i, V = datos.videos;
+    if (b.dataset.acc === "arriba") mover(V, i, -1);
+    else if (b.dataset.acc === "abajo") mover(V, i, 1);
+    else if (b.dataset.acc === "borrar") { if (!window.confirm("¿Quitar este video?")) return; marcarBorrado(V[i].src); marcarBorrado(V[i].poster); V.splice(i, 1); }
+    pintarVideos(); estado();
+  });
+  $("#agregar-video").addEventListener("click", async function () {
+    var f = await elegir("video/*"); if (!f) return; f = f[0];
+    if (f.size > 50 * 1024 * 1024) { aviso("El video pesa " + Math.round(f.size / 1048576) + " MB. Máximo 50 MB: recórtalo y vuelve a intentar."); return; }
+    var ph = document.createElement("div"); ph.className = "vid"; ph.innerHTML = '<div class="cuadro"><div class="subiendo">Subiendo</div></div><div style="color:var(--suave);font-size:14px;font-weight:700;padding-top:8px">Subiendo video…<br><small style="font-weight:600;color:var(--tenue)">No cierres esta página</small></div>';
+    $("#videos").appendChild(ph); subiendo++; estado();
+    try {
+      var poster = await portada(f);
+      var ext = (f.name.split(".").pop() || "mp4").toLowerCase();
+      var src = await subir(f, ext, f.type || "video/mp4");
+      var purl = poster ? await subir(poster, "jpg", "image/jpeg") : "";
+      datos.videos.push({ src: src, poster: purl, titulo: "" });
+    } catch (err) { aviso("No se pudo subir el video. Revisa tu conexión."); }
+    subiendo--; ph.remove(); pintarVideos(); estado();
+  });
+
+  /* ---------- archivos ---------- */
+  function elegir(tipo, varios) {
+    return new Promise(function (res) {
+      var inp = $("#archivo"); inp.value = ""; inp.accept = tipo; inp.multiple = !!varios;
+      inp.onchange = function () { res(inp.files && inp.files.length ? Array.prototype.slice.call(inp.files) : null); };
+      inp.click();
+    });
+  }
+  async function comprimir(file, max) {
+    var img = await new Promise(function (ok, mal) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = mal; i.src = URL.createObjectURL(file); });
+    var k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    var c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(img.src);
+    return new Promise(function (ok) { c.toBlob(ok, "image/jpeg", .86); });
+  }
+  function portada(file) {
+    return new Promise(function (ok) {
+      var v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = URL.createObjectURL(file);
+      var listo = false, fin = function (b) { if (listo) return; listo = true; URL.revokeObjectURL(v.src); ok(b); };
+      v.addEventListener("loadeddata", function () { v.currentTime = Math.min(1, (v.duration || 2) / 3); });
+      v.addEventListener("seeked", function () {
+        var k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+        c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+        c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); c.toBlob(fin, "image/jpeg", .82);
+      });
+      v.addEventListener("error", function () { fin(null); });
+      setTimeout(function () { fin(null); }, 8000);
+    });
+  }
+  async function subir(blob, ext, tipo) {
+    if (DEMO) { await new Promise(function (r) { setTimeout(r, 700); }); return URL.createObjectURL(blob); }
+    var ruta = slug + "/" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+    var r = await sb.storage.from("medios").upload(ruta, blob, { contentType: tipo, cacheControl: "31536000", upsert: false });
+    if (r.error) throw r.error;
+    return sb.storage.from("medios").getPublicUrl(ruta).data.publicUrl;
+  }
+  async function subirImagen(file, contenedor, max) {
+    var capa;
+    if (contenedor) { capa = document.createElement("div"); capa.className = "subiendo"; capa.textContent = "Subiendo"; contenedor.appendChild(capa); }
+    subiendo++; estado();
+    try { var b = await comprimir(file, max); return await subir(b, "jpg", "image/jpeg"); }
+    catch (err) { aviso("No se pudo subir la imagen. Intenta con otra o revisa tu conexión."); return null; }
+    finally { subiendo--; if (capa) capa.remove(); estado(); }
+  }
+
+  /* ---------- publicar ---------- */
+  $("#publicar").addEventListener("click", async function () {
+    var faltan = datos.productos.filter(function (p) { return !String(p.n || "").trim(); });
+    if (faltan.length) { aviso("Ponle nombre a todos los productos antes de publicar."); return; }
+    datos.productos.forEach(function (p) { p.n = p.n.trim(); p.d = (p.d || "").trim(); });
+    datos.videos.forEach(function (v) { v.titulo = (v.titulo || "").trim(); });
+    var b = this; b.disabled = true; b.textContent = "Publicando…";
+    if (!DEMO) {
+      var r = await sb.from("tarjetas").update({ datos: datos }).eq("slug", slug).select("slug");
+      if (r.error || !r.data || !r.data.length) { b.textContent = "Publicar cambios"; b.disabled = false; aviso("No se pudo publicar. Vuelve a entrar e inténtalo de nuevo."); return; }
+      var rutas = porBorrar.map(function (u) { var m = u.split("/object/public/medios/")[1]; return m && decodeURIComponent(m); }).filter(Boolean);
+      if (rutas.length) sb.storage.from("medios").remove(rutas).catch(function () {});
+    } else await new Promise(function (r) { setTimeout(r, 600); });
+    porBorrar = []; original = JSON.stringify(datos);
+    b.textContent = "Publicar cambios"; estado(); aviso("✓ Publicado. Ya se ve en tu tarjeta.");
+  });
+
+  var DEMO_DATOS = {"acento":"#e3261c","tarjetaFrente":"https://rmdigitals.com/autotronic/fotos/frente-tarjeta.jpg","productos":[{"n":"Faros","d":"Faros delanteros para RAM 700 Adventure.","p":null,"foto":"https://rmdigitals.com/autotronic/fotos/faros.jpg"},{"n":"Calaveras","d":"Calaveras traseras con diseño original.","p":null,"foto":"https://rmdigitals.com/autotronic/fotos/calaveras.jpg"},{"n":"Cofres y carrocería","d":"Cofres, salpicaderas y piezas exteriores.","p":null,"foto":"https://rmdigitals.com/autotronic/fotos/cofres.jpg"},{"n":"Fascias y defensas","d":"Fascias delanteras y traseras.","p":null,"foto":"https://rmdigitals.com/autotronic/fotos/fascias.jpg"},{"n":"Motor y transmisión","d":"Partes de motor y transmisión.","p":null,"foto":"https://rmdigitals.com/autotronic/fotos/motor.jpg"},{"n":"Interiores y bolsas de aire","d":"Volantes, bolsas de aire e interiores.","p":null,"foto":"https://rmdigitals.com/autotronic/fotos/interiores.jpg"}],"galeria":["https://rmdigitals.com/autotronic/fotos/local.jpg","https://rmdigitals.com/autotronic/fotos/faros2.jpg","https://rmdigitals.com/autotronic/fotos/cofre-azul.jpg","https://rmdigitals.com/autotronic/fotos/carroceria.jpg"],"videos":[{"src":"https://rmdigitals.com/autotronic/fotos/video-v1.mp4","poster":"https://rmdigitals.com/autotronic/fotos/poster-v1.jpg","titulo":"Refacciones para tu RAM 700"},{"src":"https://rmdigitals.com/autotronic/fotos/video-v2.mp4","poster":"https://rmdigitals.com/autotronic/fotos/poster-v2.jpg","titulo":"Envíos rápidos a todo México"}]};
+  iniciar();
+})();
+</script>
+</body>
+</html>
