@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mezcalfest MX · XIV Edición · 6 y 7 de marzo 2027</title>
+<meta name="description" content="El festival más importante de México del mezcal, destilados y productos artesanales. Sábado 6 y domingo 7 de marzo 2027, Club de Leones de la CDMX, Roma Sur.">
+<meta name="theme-color" content="#15130f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mezcalfest MX · XIV Edición">
+<meta property="og:description" content="Sáb 6 y dom 7 de marzo 2027 · 13:00 a 20:00 · Club de Leones, Roma Sur, CDMX. Boletos en Passline.">
+<meta property="og:image" content="https://rmdigitals.com/mezcalfest/og.jpg">
+<meta property="og:url" content="https://rmdigitals.com/mezcalfest/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="fotos/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#efe7d4; --papel2:#e6dcc4; --tinta:#15130f; --tinta2:#24211b; --agave:#3f8f5c; --agave-claro:#7fc493;
+  --suave:rgba(21,19,15,.66); --linea:rgba(21,19,15,.14);
+  --d:"Oswald",system-ui,sans-serif; --f:"Manrope",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--papel)}
+body{font-family:var(--f);color:var(--tinta);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100dvh;position:relative}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- fondo de papel con grabado ---------- */
+.fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--papel)}
+.fondo::before{content:"";position:absolute;inset:-10%;background:url(fotos/mural.jpg) center top/1100px auto repeat;opacity:.075;mix-blend-mode:multiply;filter:contrast(1.2)}
+.fondo::after{content:"";position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(120% 80% at 50% 0%,transparent 55%,rgba(120,96,58,.18))}
+
+.envoltura{max-width:480px;margin:0 auto;padding:0 18px}
+
+/* ---------- barra demo ---------- */
+.demo{position:sticky;top:0;z-index:50;background:var(--tinta);color:var(--papel)}
+.demo .envoltura{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.demo p{font-size:13.5px;font-weight:600;line-height:1.25}
+.demo a{flex:none;background:var(--agave);color:#fff;font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:999px}
+
+/* ---------- hero ---------- */
+.hero{padding:22px 0 8px;text-align:center}
+.cuenta{display:inline-flex;align-items:center;gap:8px;background:var(--tinta);color:var(--papel);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;letter-spacing:.01em}
+.cuenta i{width:7px;height:7px;border-radius:50%;background:var(--agave-claro);box-shadow:0 0 0 4px rgba(127,196,147,.2);animation:late 1.8s infinite}
+@keyframes late{50%{box-shadow:0 0 0 8px rgba(127,196,147,0)}}
+
+.escena{perspective:1400px;margin:18px auto 0;max-width:440px}
+.tarjeta{position:relative;width:100%;aspect-ratio:3/2;transform-style:preserve-3d;transition:transform .9s var(--ease);cursor:pointer;animation:flota 6s ease-in-out infinite}
+.tarjeta.volteada{transform:rotateY(180deg);animation:none}
+@keyframes flota{0%,100%{transform:translateY(0) rotateX(2deg)}50%{transform:translateY(-6px) rotateX(-1deg)}}
+.cara{position:absolute;inset:0;border-radius:20px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -22px rgba(21,19,15,.55),0 0 0 1px rgba(21,19,15,.18)}
+.cara.frente img{width:100%;height:100%;object-fit:cover}
+.cara.frente::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%);transform:translateX(-60%);animation:brillo 5.5s ease-in-out infinite}
+@keyframes brillo{0%,55%{transform:translateX(-70%)}80%,100%{transform:translateX(70%)}}
+.cara.reverso{transform:rotateY(180deg);background:var(--papel);display:grid;grid-template-columns:42% 1fr;align-items:center;gap:18px;padding:18px 20px;text-align:left}
+.cara.reverso img.qr{width:100%;aspect-ratio:1;border-radius:10px}
+.cara.reverso h3{font-family:var(--d);font-size:22px;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+.cara.reverso p{font-size:12.5px;color:var(--suave);margin-top:6px;line-height:1.4}
+.cara.reverso b{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--agave)}
+.pista{margin-top:14px;font-size:12.5px;color:var(--suave);font-weight:600}
+
+.nombre{margin-top:22px}
+.nombre small{display:block;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--agave)}
+.nombre h1{font-family:var(--d);font-weight:700;font-size:clamp(40px,12vw,54px);line-height:.95;text-transform:uppercase;letter-spacing:.005em;margin-top:6px}
+.nombre p{margin:12px auto 0;max-width:36ch;font-size:15.5px;line-height:1.5;color:var(--suave)}
+
+/* datos rápidos */
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.dato{background:rgba(255,255,255,.38);border:1px solid var(--linea);border-radius:16px;padding:12px 8px;text-align:center;backdrop-filter:blur(2px)}
+.dato small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--agave)}
+.dato b{display:block;font-family:var(--d);font-weight:600;font-size:17px;line-height:1.15;margin-top:5px;text-transform:uppercase}
+.dato span{display:block;font-size:11.5px;color:var(--suave);margin-top:3px;font-weight:600}
+
+/* acciones */
+.acciones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.accion{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 12px;border-radius:16px;background:var(--tinta);color:var(--papel);font-size:12px;font-weight:700;transition:transform .2s var(--ease),background .2s}
+.accion svg{width:22px;height:22px;color:var(--agave-claro)}
+.accion:active{transform:scale(.96)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;height:58px;border-radius:999px;background:var(--agave);color:#fff;font-weight:800;font-size:16.5px;box-shadow:0 14px 30px -14px rgba(63,143,92,.9);transition:transform .2s var(--ease)}
+.cta svg{width:20px;height:20px}
+.cta:active{transform:scale(.98)}
+.cta.sec{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta);box-shadow:none;height:52px;font-size:15px}
+
+/* secciones */
+.seccion{padding:46px 0 0}
+.titulo{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.titulo h2{font-family:var(--d);font-weight:700;font-size:28px;line-height:1;text-transform:uppercase}
+.titulo h2 em{font-style:normal;color:var(--agave)}
+.titulo span{font-size:12px;font-weight:700;color:var(--suave);white-space:nowrap}
+
+/* bloque oscuro */
+.oscuro{margin-top:46px;background:var(--tinta);color:var(--papel);position:relative;overflow:hidden;padding:46px 0 50px}
+.oscuro::before{content:"";position:absolute;inset:0;background:url(fotos/mural.jpg) center/900px auto repeat;filter:invert(1);opacity:.07}
+.oscuro .envoltura{position:relative}
+.oscuro .titulo span{color:rgba(239,231,212,.6)}
+.vivir{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px solid rgba(239,231,212,.14);border-radius:16px;padding:16px 14px;background:rgba(239,231,212,.04)}
+.item svg{width:26px;height:26px;color:var(--agave-claro)}
+.item b{display:block;font-family:var(--d);font-weight:600;font-size:17px;text-transform:uppercase;margin-top:10px;line-height:1.1}
+.item p{font-size:12.5px;line-height:1.45;color:rgba(239,231,212,.66);margin-top:4px}
+.cita{margin-top:22px;font-size:17px;line-height:1.5;font-weight:500;border-left:3px solid var(--agave);padding-left:16px;color:rgba(239,231,212,.88)}
+
+/* videos */
+.videos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}
+.videos::-webkit-scrollbar{display:none}
+.video{flex:0 0 86%;scroll-snap-align:center}
+.marco{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 20px 40px -24px rgba(21,19,15,.7)}
+.marco img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05);transition:transform .6s var(--ease)}
+.marco button{position:absolute;inset:0;display:grid;place-items:center}
+.marco button span{width:64px;height:64px;border-radius:50%;background:rgba(239,231,212,.94);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .25s var(--ease)}
+.marco button span svg{width:24px;height:24px;margin-left:4px;color:var(--tinta)}
+.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video p{font-size:13px;font-weight:700;margin-top:10px;line-height:1.35}
+
+/* beca */
+.beca{position:relative;background:rgba(255,255,255,.4);border:1px solid var(--linea);border-radius:24px;padding:22px 20px 20px;overflow:hidden}
+.beca img.tribus{position:absolute;right:-24px;bottom:-18px;width:190px;opacity:.13;pointer-events:none}
+.beca h3{font-family:var(--d);font-size:24px;text-transform:uppercase;line-height:1.05}
+.beca p{font-size:14px;line-height:1.5;color:var(--suave);margin-top:8px;max-width:34ch;position:relative}
+.incluye{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative}
+.incluye span{font-size:12.5px;font-weight:700;background:var(--tinta);color:var(--papel);padding:7px 12px;border-radius:999px}
+.beca .cta{position:relative}
+
+/* jueces */
+.jueces{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}
+.jueces::-webkit-scrollbar{display:none}
+.juez{flex:0 0 74%;scroll-snap-align:center;background:var(--tinta);color:var(--papel);border-radius:20px;padding:20px 18px}
+.juez img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--agave-claro)}
+.juez b{display:block;font-family:var(--d);font-weight:600;font-size:19px;text-transform:uppercase;margin-top:14px;line-height:1.1}
+.juez p{font-size:12.5px;line-height:1.5;color:rgba(239,231,212,.7);margin-top:6px}
+
+/* galería */
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.galeria button{border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--papel2)}
+.galeria button:first-child{grid-column:span 2;aspect-ratio:16/10}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.visor{position:fixed;inset:0;z-index:80;background:rgba(10,9,7,.94);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.visor.abierta{opacity:1;pointer-events:auto}
+.visor img{max-height:86vh;border-radius:12px}
+.visor button{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:rgba(239,231,212,.12);color:#fff;font-size:22px}
+
+/* redes */
+.redes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.redes a{aspect-ratio:1;border-radius:16px;border:1px solid var(--linea);background:rgba(255,255,255,.38);display:grid;place-items:center;transition:background .2s,color .2s}
+.redes svg{width:24px;height:24px}
+.contacto{margin-top:12px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.38);border:1px solid var(--linea);border-radius:16px;padding:14px 16px}
+.contacto svg{width:22px;height:22px;color:var(--agave);flex:none}
+.contacto small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.contacto b{font-size:15px}
+
+/* ubicación */
+.sede{border-radius:20px;overflow:hidden;background:var(--tinta);color:var(--papel)}
+.sede .mapa{position:relative;height:150px;background:url(fotos/g5.jpg) center/cover;filter:grayscale(1) contrast(1.1)}
+.sede .mapa::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--tinta))}
+.sede .info{padding:4px 18px 18px;position:relative}
+.sede b{font-family:var(--d);font-size:21px;text-transform:uppercase;font-weight:600}
+.sede p{font-size:13.5px;color:rgba(239,231,212,.7);margin-top:4px;line-height:1.45}
+.sede .cta{margin-top:14px;height:50px;font-size:15px}
+
+footer{padding:44px 0 calc(40px + env(safe-area-inset-bottom));text-align:center}
+footer img{width:84px;margin:0 auto;opacity:.9}
+footer p{font-size:12px;color:var(--suave);margin-top:12px;line-height:1.6}
+footer a{font-weight:800;color:var(--tinta)}
+
+/* revelados */
+.revela{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.revela.ver{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none}.tarjeta{animation:none}.cara.frente::after{display:none}}
+
+/* escritorio */
+@media (min-width:760px){
+  .envoltura{max-width:560px}
+  .video{flex-basis:70%}.juez{flex-basis:46%}
+}
+@media (hover:hover) and (pointer:fine){
+  .accion:hover{background:var(--tinta2)}
+  .marco:hover img,.galeria button:hover img{transform:scale(1.04)}
+  .marco button:hover span{transform:scale(1.08)}
+  .redes a:hover{background:var(--tinta);color:var(--papel)}
+  body.cursor-on,body.cursor-on a,body.cursor-on button{cursor:none}
+  .cursor{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--agave);pointer-events:none;z-index:100;transform:translate(-50%,-50%);transition:width .25s var(--ease),height .25s var(--ease),background .25s;mix-blend-mode:multiply}
+  .cursor.grande{width:44px;height:44px;background:rgba(63,143,92,.28)}
+}
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"></div>
+
+<div class="demo"><div class="envoltura">
+  <p>Propuesta de tarjeta digital para Mezcalfest</p>
+  <a href="https://wa.me/526673473354?text=Hola%20Evan%2C%20vi%20la%20propuesta%20de%20tarjeta%20digital%20para%20Mezcalfest%20y%20me%20interesa." target="_blank" rel="noopener">La quiero</a>
+</div></div>
+
+<main class="envoltura">
+  <section class="hero">
+    <div class="cuenta" id="cuenta"><i></i><span>6 y 7 de marzo 2027</span></div>
+
+    <div class="escena revela">
+      <div class="tarjeta" id="tarjeta" role="button" tabindex="0" aria-label="Voltear la tarjeta para ver el código QR">
+        <div class="cara frente"><img src="fotos/frente.jpg" alt="Mezcalfest MX, XIV Edición, 6 y 7 de marzo 2027, Club de Leones, Roma Sur, CDMX"></div>
+        <div class="cara reverso">
+          <img class="qr" src="fotos/qr.png" alt="Código QR de la tarjeta de Mezcalfest">
+          <div>
+            <h3>Escanea y comparte</h3>
+            <p>Apunta la cámara al código para abrir la tarjeta de Mezcalfest en otro celular.</p>
+            <b>rmdigitals.com/mezcalfest</b>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="pista">Toca la tarjeta para ver su QR</p>
+
+    <div class="nombre revela">
+      <small>XIV Edición · CDMX</small>
+      <h1>Mezcalfest MX</h1>
+      <p>El festival más importante de México del mezcal, los destilados y los productos artesanales. Con catas, charlas, arte y gastronomía.</p>
+    </div>
+
+    <div class="datos revela">
+      <div class="dato"><small>Fecha</small><b>6 · 7 mar</b><span>Sáb y dom · 2027</span></div>
+      <div class="dato"><small>Horario</small><b>13 – 20 h</b><span>Ambos días</span></div>
+      <div class="dato"><small>Sede</small><b>Roma Sur</b><span>Club de Leones</span></div>
+    </div>
+
+    <div class="acciones revela">
+      <a class="accion" href="https://www.passline.com/eventos/mezcalfestmx-xiv-edicion" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M14 5v2M14 11v2M14 17v2"/></svg>Boletos</a>
+      <a class="accion" href="https://www.google.com/maps/search/?api=1&amp;query=Ures%2013%2C%20Roma%20Sur%2C%20Cuauht%C3%A9moc%2C%2006760%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
+      <a class="accion" href="https://www.instagram.com/mezcalfestmx/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <button class="accion" id="compartir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartir</button>
+    </div>
+
+    <a class="cta revela" href="https://www.passline.com/eventos/mezcalfestmx-xiv-edicion" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/></svg>Comprar boletos en Passline</a>
+    <button class="cta sec revela" id="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4"/></svg>Agregar a mi calendario</button>
+  </section>
+</main>
+
+<section class="oscuro">
+  <div class="envoltura">
+    <div class="titulo revela"><h2>Lo que vas <em>a vivir</em></h2><span>2 días · 7 h c/u</span></div>
+    <div class="vivir">
+      <div class="item revela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 6a3 3 0 0 1-6 0z"/><path d="M12 12v6M8 21h8"/></svg><b>Mezcal y destilados</b><p>Productores y maestros destiladores de todo el país.</p></div>
+      <div class="item revela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H4z"/><path d="M8 19h8M12 15v4"/></svg><b>Charlas y catas</b><p>Contenido académico con expertos en la cultura del mezcal.</p></div>
+      <div class="item revela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.5-1-2.5S13.3 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><b>Arte y gráfica</b><p>Exposiciones y obra de creadores invitados.</p></div>
+      <div class="item revela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5"/></svg><b>Gastronomía</b><p>Cocina y productos artesanales mexicanos.</p></div>
+      <div class="item revela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="10" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="19" cy="10" r="2"/><path d="M12 12c-3 0-5 3.5-5 6 0 1.7 1.5 2.5 3 2 1.3-.4 2.7-.4 4 0 1.5.5 3-.3 3-2 0-2.5-2-6-5-6z"/></svg><b>Pet friendly</b><p>Tus animales de compañía también son bienvenidos.</p></div>
+      <div class="item revela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-9 16-9 0 9-3 16-9 16z"/><path d="M4 20c4-6 8-8 12-10"/></svg><b>Menos plástico</b><p>Un festival que cuida el medio ambiente.</p></div>
+    </div>
+    <p class="cita revela">“El festival es un oasis gastronómico para los amantes de los destilados, bebidas y productos artesanales. Donde disfrutamos, aprendemos y hacemos comunidad.”</p>
+  </div>
+</section>
+
+<main class="envoltura">
+  <section class="seccion">
+    <div class="titulo revela"><h2>Así se <em>vive</em></h2><span>Desliza</span></div>
+    <div class="videos revela">
+      <div class="video"><div class="marco" data-yt="dZgmRrxKkic"><img src="fotos/yt-dZgmRrxKkic.jpg" alt="Video: Mezcalfest MX, la cita obligada en la CDMX" loading="lazy"><button aria-label="Reproducir video"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><p>La cita obligada en la CDMX</p></div>
+      <div class="video"><div class="marco" data-yt="qSxJbn_mWAg"><img src="fotos/yt-qSxJbn_mWAg.jpg" alt="Video: el festival más importante de México" loading="lazy"><button aria-label="Reproducir video"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><p>El festival más importante de México</p></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="titulo revela"><h2>Galería</h2><span>Ediciones anteriores</span></div>
+    <div class="galeria revela">
+      <button aria-label="Ver foto 1"><img src="fotos/g1.jpg" alt="Productoras de mezcal en Mezcalfest" loading="lazy"></button>
+      <button aria-label="Ver foto 2"><img src="fotos/g3.jpg" alt="Productores con sus mezcales" loading="lazy"></button>
+      <button aria-label="Ver foto 3"><img src="fotos/g2.jpg" alt="Asistentes con botellas de mezcal" loading="lazy"></button>
+      <button aria-label="Ver foto 4"><img src="fotos/g4.jpg" alt="Barra de mezcales" loading="lazy"></button>
+      <button aria-label="Ver foto 5"><img src="fotos/g5.jpg" alt="Asistentes en el festival" loading="lazy"></button>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="beca revela">
+      <img class="tribus" src="fotos/tribus.png" alt="">
+      <h3>Beca Mezcalfest</h3>
+      <p>Apoyo para productoras, productores, maestros destiladores, artistas e investigadores de las bebidas y productos artesanales.</p>
+      <div class="incluye"><span>Transporte</span><span>Hospedaje</span><span>Alimentación</span><span>Stand</span><span>Reconocimiento</span></div>
+      <a class="cta" href="mailto:contacto@mezcalfest.mx?subject=Quiero%20postularme%20a%20la%20Beca%20Mezcalfest">Quiero postularme</a>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="titulo revela"><h2>Jueces <em>de la beca</em></h2><span>Desliza</span></div>
+    <div class="jueces revela">
+      <div class="juez"><img src="fotos/juez-dany.jpg" alt="Dany Hurpin" loading="lazy"><b>Dany Hurpin</b><p>Fotógrafo, editor y estudioso del mezcal. Coordina “Los 12 apóstoles del mezcal” y ha sido jurado del Encuentro Nacional de Maestros del Mezcal.</p></div>
+      <div class="juez"><img src="fotos/juez-victor.jpg" alt="Víctor Hernández Mitch" loading="lazy"><b>Víctor Hernández Mitch</b><p>Sommelier especializado en destilados tradicionales mexicanos. Fundador de Casa Murciélago y de las marcas Piquete Ziña y Bonito Vicio.</p></div>
+      <div class="juez"><img src="fotos/juez-georgina.jpg" alt="Georgina Martínez Antúnez" loading="lazy"><b>Georgina Martínez Antúnez</b><p>Cofundadora de Mezcólatras Unidos, AC. Promotora y defensora de los mezcales tradicionales y sus comunidades.</p></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="titulo revela"><h2>La <em>sede</em></h2></div>
+    <div class="sede revela">
+      <div class="mapa"></div>
+      <div class="info">
+        <b>Club de Leones de la CDMX</b>
+        <p>Ures 13, Roma Sur, Cuauhtémoc, CDMX<br>Sábado 6 y domingo 7 de marzo 2027 · 13:00 a 20:00 h</p>
+        <a class="cta" href="https://www.google.com/maps/search/?api=1&amp;query=Ures%2013%2C%20Roma%20Sur%2C%20Cuauht%C3%A9moc%2C%2006760%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="titulo revela"><h2>Síguenos</h2><span>@mezcalfestmx</span></div>
+    <div class="redes revela">
+      <a href="https://www.instagram.com/mezcalfestmx/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.tiktok.com/@mezcalfestmx" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.8-.4-4-1.1v6.1A6 6 0 1 1 11 9.1v3.3a2.8 2.8 0 1 0 2.4 2.8V3z"/></svg></a>
+      <a href="https://www.youtube.com/@mezcalfestmx" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+      <a href="https://www.facebook.com/groups/mezcalfest.mx" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a>
+      <a href="https://twitter.com/mezcalfestMX" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+    </div>
+    <a class="contacto revela" href="mailto:contacto@mezcalfest.mx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small>Contacto</small><b>contacto@mezcalfest.mx</b></div></a>
+  </section>
+
+  <footer>
+    <img src="fotos/logo.png" alt="Mezcalfest MX">
+    <p>Somos el primer festival de mezcal dedicado a destilados artesanales y ancestrales completamente independiente en la Ciudad de México.</p>
+    <p>Tarjeta digital hecha por <a href="https://wa.me/526673473354" target="_blank" rel="noopener">RM Digitals</a></p>
+  </footer>
+</main>
+
+<div class="visor" id="visor"><button aria-label="Cerrar">×</button><img alt=""></div>
+<div class="cursor" id="cursor" hidden></div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var URL_TARJETA="https://rmdigitals.com/mezcalfest/";
+
+  // cuenta regresiva
+  var inicio=new Date("2027-03-06T13:00:00-06:00"), fin=new Date("2027-03-07T20:00:00-06:00"), ahora=new Date(), t=$("#cuenta span");
+  if(ahora<inicio){var d=Math.ceil((inicio-ahora)/864e5); t.textContent=(d===1?"Falta 1 día":"Faltan "+d+" días")+" · 6 y 7 de marzo 2027";}
+  else if(ahora<=fin){t.textContent="¡Hoy es Mezcalfest! · 13:00 a 20:00";}
+  else{t.textContent="Gracias por venir · Nos vemos en la próxima edición";}
+
+  // voltear tarjeta
+  var tj=$("#tarjeta"); function voltear(){tj.classList.toggle("volteada")}
+  tj.addEventListener("click",voltear); tj.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();voltear()}});
+
+  // compartir
+  $("#compartir").addEventListener("click",function(){
+    var datos={title:"Mezcalfest MX · XIV Edición",text:"Mezcalfest MX · 6 y 7 de marzo 2027 en la CDMX",url:URL_TARJETA};
+    if(navigator.share){navigator.share(datos).catch(function(){})}
+    else{location.href="https://wa.me/?text="+encodeURIComponent(datos.text+" "+URL_TARJETA)}
+  });
+
+  // calendario (.ics)
+  $("#calendario").addEventListener("click",function(){
+    function ev(id,ini,fin,dia){return ["BEGIN:VEVENT","UID:mezcalfest-2027-"+id+"@rmdigitals.com","DTSTAMP:20261217T000000Z","DTSTART:"+ini,"DTEND:"+fin,
+      "SUMMARY:Mezcalfest MX · XIV Edición ("+dia+")","LOCATION:Club de Leones de la CDMX\\, Ures 13\\, Roma Sur\\, CDMX",
+      "DESCRIPTION:Boletos: https://www.passline.com/eventos/mezcalfestmx-xiv-edicion","URL:"+URL_TARJETA,"END:VEVENT"].join("\r\n")}
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RM Digitals//Mezcalfest//ES","CALSCALE:GREGORIAN",
+      ev("sab","20270306T190000Z","20270307T020000Z","sábado"),ev("dom","20270307T190000Z","20270308T020000Z","domingo"),"END:VCALENDAR"].join("\r\n");
+    var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="mezcalfest-2027.ics";
+    document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+  });
+
+  // videos (cargan solo al tocar)
+  $$(".marco").forEach(function(m){ $("button",m).addEventListener("click",function(){
+    var f=document.createElement("iframe");
+    f.src="https://www.youtube-nocookie.com/embed/"+m.dataset.yt+"?autoplay=1&rel=0&playsinline=1";
+    f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true; f.title="Video de Mezcalfest";
+    m.innerHTML=""; m.appendChild(f);
+  })});
+
+  // galería
+  var visor=$("#visor");
+  $$(".galeria button").forEach(function(b){b.addEventListener("click",function(){$("img",visor).src=$("img",b).src;visor.classList.add("abierta")})});
+  visor.addEventListener("click",function(){visor.classList.remove("abierta")});
+
+  // revelados
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("ver");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+    $$(".revela").forEach(function(el,i){el.style.transitionDelay=(i%4)*60+"ms";io.observe(el)});
+  } else $$(".revela").forEach(function(el){el.classList.add("ver")});
+
+  // cursor propio en compu
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+    var c=$("#cursor"); c.hidden=false; document.body.classList.add("cursor-on");
+    var x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+    addEventListener("mousemove",function(e){x=e.clientX;y=e.clientY});
+    (function loop(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;c.style.transform="translate("+cx+"px,"+cy+"px) translate(-50%,-50%)";requestAnimationFrame(loop)})();
+    $$("a,button,.tarjeta").forEach(function(el){el.addEventListener("mouseenter",function(){c.classList.add("grande")});el.addEventListener("mouseleave",function(){c.classList.remove("grande")})});
+  }
+})();
+</script>
+</body>
+</html>
