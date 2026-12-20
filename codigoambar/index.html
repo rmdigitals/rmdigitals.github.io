@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Código Ámbar · Catálogo de torretas, sirenas e iluminación de emergencia</title>
+<meta name="description" content="Catálogo de torretas, mini torretas, sirenas, bocinas, estrobos y luces LED para patrullas, ambulancias, motos, grúas y flotillas. Arma tu lista y cotiza por WhatsApp.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Código Ámbar · Catálogo">
+<meta property="og:description" content="Torretas, sirenas y luces LED para patrullas, ambulancias y flotillas. Hasta 5 años de garantía y envío gratis a todo el país.">
+<meta property="og:image" content="https://rmdigitals.com/codigoambar/img/og.jpg">
+<meta property="og:url" content="https://rmdigitals.com/codigoambar/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/escudo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#060a13; --azul:#0b1528; --panel:#0e1a31; --panel2:#132342; --linea:rgba(160,190,255,.12);
+  --texto:#eef2fa; --suave:rgba(226,234,250,.66); --tenue:rgba(226,234,250,.42);
+  --ambar:#ff8a1f; --ambar2:#ffb347; --rojo:#e8303a; --azulluz:#3a78ff;
+  --d:"Oswald",system-ui,sans-serif; --f:"Rubik",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1); --r:18px; --ancho:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--noche)}
+body{font-family:var(--f);color:var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100dvh}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+.cont{max-width:var(--ancho);margin:0 auto;padding:0 20px}
+
+/* ---------- fondo: noche con luces de torreta ---------- */
+.fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% -10%,#10203f 0%,var(--azul) 38%,var(--noche) 80%)}
+.fondo::before{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(160,190,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(160,190,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(90% 70% at 50% 20%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(90% 70% at 50% 20%,#000 30%,transparent 80%)}
+.luz{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.0;mix-blend-mode:screen}
+.luz.r{background:radial-gradient(circle,rgba(232,48,58,.55),transparent 62%);left:-30vmax;top:-34vmax;animation:destello 3.2s infinite}
+.luz.b{background:radial-gradient(circle,rgba(58,120,255,.55),transparent 62%);right:-30vmax;top:-34vmax;animation:destello 3.2s 1.6s infinite}
+.luz.a{background:radial-gradient(circle,rgba(255,138,31,.35),transparent 60%);left:50%;bottom:-48vmax;transform:translateX(-50%);opacity:.55;animation:respira 7s ease-in-out infinite}
+@keyframes destello{0%,100%{opacity:.08}8%{opacity:.62}14%{opacity:.18}20%{opacity:.55}30%,96%{opacity:.08}}
+@keyframes respira{50%{opacity:.3}}
+.grano{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- barra de propuesta ---------- */
+.propuesta{background:#000;border-bottom:1px solid var(--linea);font-size:13px}
+.propuesta .cont{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding-top:6px;padding-bottom:6px}
+.propuesta p{color:var(--suave)}
+.propuesta p b{color:var(--texto);font-weight:600}
+.propuesta a{flex:none;font-weight:700;color:#06100a;background:#25d366;padding:7px 14px;border-radius:999px}
+
+/* ---------- encabezado ---------- */
+header{position:sticky;top:0;z-index:40;background:rgba(6,10,19,.72);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--linea)}
+header .cont{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px}
+.marca img{width:34px;height:auto}
+.marca span{white-space:nowrap;font-family:var(--d);font-weight:700;font-size:clamp(17px,4.6vw,21px);letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.marca span em{font-style:normal;color:var(--ambar)}
+nav{display:none;gap:28px;font-size:14.5px;font-weight:500;color:var(--suave)}
+nav a{transition:color .2s}
+.btn-cot{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--ambar);color:#1a0d00;font-weight:700;font-size:14.5px;transition:transform .2s var(--ease)}
+.btn-cot svg{width:19px;height:19px}
+.btn-cot .n{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#1a0d00;color:var(--ambar);font-size:12.5px;display:grid;place-items:center}
+.btn-cot.pulso{animation:pulso .5s var(--ease)}
+@keyframes pulso{40%{transform:scale(1.09)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:22px 0 0}
+.hero-caja{position:relative;border-radius:26px;overflow:hidden;isolation:isolate;border:1px solid var(--linea);background:linear-gradient(180deg,#0d1a31,#0a1426)}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden}
+.media video,.media .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0d1a31 100%)}
+.hero-txt{padding:6px 22px 26px;max-width:640px}
+.ceja{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ambar2)}
+.ceja i{display:inline-flex;gap:3px}
+.ceja i b{width:6px;height:6px;border-radius:50%;background:var(--rojo);animation:led 1.2s infinite}
+.ceja i b+b{background:var(--azulluz);animation-delay:.6s}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-family:var(--d);font-weight:700;text-transform:uppercase;font-size:clamp(38px,9.5vw,76px);line-height:.96;letter-spacing:.005em;margin-top:12px}
+.hero h1 em{font-style:normal;color:var(--ambar)}
+.hero p{font-size:16.5px;line-height:1.55;color:var(--suave);margin-top:14px;max-width:46ch}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:54px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15.5px;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.boton svg{width:20px;height:20px}
+.boton.prim{background:var(--ambar);color:#1a0d00;box-shadow:0 14px 34px -14px rgba(255,138,31,.85)}
+.boton.sec{border:1px solid rgba(238,242,250,.28);background:rgba(6,10,19,.35);backdrop-filter:blur(8px)}
+.boton.wa{background:#25d366;color:#04160b}
+.boton:active{transform:scale(.97)}
+
+.confianza{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.conf{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r);background:linear-gradient(180deg,rgba(19,35,66,.7),rgba(14,26,49,.7));border:1px solid var(--linea)}
+.conf .ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,138,31,.12);color:var(--ambar)}
+.conf .ico svg{width:22px;height:22px}
+.conf b{display:block;font-family:var(--d);font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.02em}
+.conf span{font-size:13.5px;color:var(--suave)}
+
+.marcas{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 30px;padding:30px 0 6px;color:var(--tenue);font-family:var(--d);font-weight:600;font-size:17px;letter-spacing:.12em;text-transform:uppercase}
+.marcas small{width:100%;text-align:center;font-family:var(--f);font-size:12px;letter-spacing:.16em;font-weight:500}
+
+/* ---------- títulos ---------- */
+.seccion{padding:64px 0 0}
+.tit{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.tit small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ambar2)}
+.tit h2{font-family:var(--d);font-weight:700;text-transform:uppercase;font-size:clamp(32px,6vw,48px);line-height:1;margin-top:6px}
+.tit p{color:var(--suave);font-size:15px;max-width:44ch;line-height:1.5}
+
+/* ---------- segmentos ---------- */
+.segmentos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.seg{position:relative;overflow:hidden;border-radius:var(--r);padding:18px 16px;min-height:118px;background:var(--panel);border:1px solid var(--linea);text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .25s,transform .25s var(--ease)}
+.seg::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:110%;background:radial-gradient(closest-side,var(--c,rgba(255,138,31,.28)),transparent);opacity:.7;transition:opacity .3s}
+.seg svg{position:relative;width:28px;height:28px;color:var(--ambar2)}
+.seg b{position:relative;font-family:var(--d);font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+.seg span{position:relative;display:block;font-size:12.5px;color:var(--suave);margin-top:2px}
+
+/* ---------- catálogo ---------- */
+.catalogo{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.catalogo>div{min-width:0}
+.lateral{display:none}
+.barra-filtros{position:sticky;top:68px;z-index:20;margin:0 -20px;padding:12px 20px;background:rgba(6,10,19,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+.buscar{position:relative}
+.buscar svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--tenue)}
+.buscar input{width:100%;height:50px;border-radius:14px;border:1px solid var(--linea);background:var(--panel);padding:0 16px 0 46px;font-size:16px;outline:none;transition:border-color .2s}
+.buscar input:focus{border-color:rgba(255,138,31,.6)}
+.buscar input::placeholder{color:var(--tenue)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--linea);background:var(--panel);font-size:13.5px;font-weight:500;color:var(--suave);transition:all .2s;white-space:nowrap}
+.chip.on{background:var(--texto);color:var(--noche);border-color:var(--texto);font-weight:600}
+.colores{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.color{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--linea);font-size:12.5px;font-weight:600;color:var(--suave)}
+.color i{width:12px;height:12px;border-radius:50%}
+.color.on{border-color:var(--texto);color:var(--texto);background:rgba(238,242,250,.06)}
+.resumen{display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px;font-size:13.5px;color:var(--suave)}
+.resumen b{color:var(--texto)}
+
+.rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prod{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--panel);border:1px solid var(--linea);transition:border-color .25s,transform .3s var(--ease),box-shadow .3s}
+.prod .foto{position:relative;background:#fff;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.prod .foto img{width:88%;height:88%;object-fit:contain;transition:transform .5s var(--ease)}
+.prod .foto::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--barra,linear-gradient(90deg,var(--ambar),var(--ambar2)));z-index:1}
+.prod .gar{position:absolute;left:8px;bottom:8px;z-index:1;font-size:10.5px;font-weight:700;letter-spacing:.04em;background:var(--noche);color:var(--ambar2);padding:4px 8px;border-radius:999px}
+.prod .info{padding:12px 12px 12px;display:flex;flex-direction:column;flex:1;gap:4px}
+.prod .mod{font-family:var(--d);font-weight:600;font-size:15px;letter-spacing:.04em;color:var(--ambar2)}
+.prod h3{font-size:13.5px;font-weight:500;line-height:1.35;color:var(--texto)}
+.prod p{font-size:12px;line-height:1.4;color:var(--tenue);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod .agregar{margin-top:auto;padding-top:10px}
+.agregar button{width:100%;height:42px;border-radius:12px;border:1px solid rgba(255,138,31,.5);color:var(--ambar2);font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s,color .2s}
+.agregar button svg{width:17px;height:17px}
+.agregar button.en{background:var(--ambar);color:#1a0d00;border-color:var(--ambar)}
+.mas{display:flex;justify-content:center;margin-top:20px}
+.vacio{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--suave)}
+.vacio b{display:block;font-family:var(--d);font-size:22px;text-transform:uppercase;color:var(--texto);margin-bottom:6px}
+
+/* ---------- por qué ---------- */
+.porque{display:grid;grid-template-columns:1fr;gap:10px}
+.pq{border-radius:var(--r);padding:22px 20px;background:var(--panel);border:1px solid var(--linea)}
+.pq .num{font-family:var(--d);font-weight:700;font-size:44px;line-height:1;color:var(--ambar)}
+.pq b{display:block;font-family:var(--d);font-weight:600;font-size:20px;text-transform:uppercase;margin-top:8px}
+.pq p{font-size:14px;color:var(--suave);line-height:1.5;margin-top:6px}
+
+/* ---------- contacto ---------- */
+.contacto{border-radius:26px;overflow:hidden;position:relative;padding:30px 22px;background:linear-gradient(135deg,#132648,#0b1528 60%);border:1px solid var(--linea);isolation:isolate}
+.contacto::before{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:url(img/escudo.png) center/contain no-repeat;opacity:.07;z-index:-1}
+.contacto h2{font-family:var(--d);font-weight:700;text-transform:uppercase;font-size:clamp(30px,6vw,46px);line-height:1}
+.contacto>p{color:var(--suave);margin-top:10px;font-size:15px;max-width:48ch;line-height:1.5}
+.medios{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}
+.medio{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(6,10,19,.45);border:1px solid var(--linea);transition:border-color .2s}
+.medio .ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,138,31,.12);color:var(--ambar)}
+.medio .ico.wa{background:rgba(37,211,102,.14);color:#25d366}
+.medio .ico svg{width:21px;height:21px}
+.medio small{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
+.medio b{font-size:16px;font-weight:600}
+.redes{display:flex;gap:10px;margin-top:18px}
+.redes a{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--linea);background:rgba(6,10,19,.45);transition:background .2s,color .2s}
+.redes svg{width:20px;height:20px}
+.nota{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--suave);line-height:1.5}
+.nota svg{flex:none;width:18px;height:18px;color:var(--ambar2);margin-top:1px}
+
+footer{padding:50px 0 calc(110px + env(safe-area-inset-bottom));text-align:center;color:var(--tenue);font-size:12.5px;line-height:1.7}
+footer .marca{justify-content:center;margin-bottom:10px;color:var(--texto)}
+footer a{color:var(--texto);font-weight:600}
+
+/* ---------- barra flotante de cotización (móvil) ---------- */
+.flotante{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(19,35,66,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,138,31,.35);box-shadow:0 20px 50px -14px rgba(0,0,0,.8);transform:translateY(140%);transition:transform .45s var(--ease)}
+.flotante.ver{transform:none}
+.flotante span{font-size:14px;font-weight:500}
+.flotante b{color:var(--ambar2)}
+.flotante button{height:44px;padding:0 18px;border-radius:999px;background:var(--ambar);color:#1a0d00;font-weight:700;font-size:14px}
+
+/* ---------- modal producto y panel de cotización ---------- */
+.velo{position:fixed;inset:0;z-index:60;background:rgba(2,4,9,.66);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.ver{opacity:1;pointer-events:auto}
+.hoja{position:fixed;z-index:70;left:0;right:0;bottom:0;max-height:92dvh;display:flex;flex-direction:column;background:var(--azul);border:1px solid var(--linea);border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .45s var(--ease);box-shadow:0 -30px 80px -20px rgba(0,0,0,.8)}
+.hoja.ver{transform:none}
+.hoja-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--linea)}
+.hoja-cab h3{font-family:var(--d);font-weight:600;font-size:22px;text-transform:uppercase}
+.cerrar{width:40px;height:40px;border-radius:50%;background:var(--panel2);display:grid;place-items:center}
+.cerrar svg{width:18px;height:18px}
+.hoja-cuerpo{overflow-y:auto;padding:16px 18px;flex:1}
+.hoja-pie{padding:14px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--linea);display:grid;gap:8px}
+
+.det-foto{background:#fff;border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.det-foto img{width:80%;height:80%;object-fit:contain}
+.det .mod{font-family:var(--d);font-size:24px;letter-spacing:.04em;color:var(--ambar2);margin-top:16px}
+.det h4{font-size:18px;font-weight:600;margin-top:4px;line-height:1.35}
+.det p{color:var(--suave);font-size:14.5px;line-height:1.55;margin-top:8px}
+.etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.etiquetas span{font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px;background:var(--panel2);color:var(--suave)}
+.etiquetas span.a{color:var(--ambar2);background:rgba(255,138,31,.12)}
+.cant{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:12px 14px;border-radius:14px;background:var(--panel)}
+.cant span{font-size:14px;color:var(--suave)}
+.paso{display:flex;align-items:center;gap:4px;background:var(--noche);border-radius:999px;padding:4px}
+.paso button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:600;background:var(--panel2)}
+.paso output{min-width:34px;text-align:center;font-weight:700}
+
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.item:last-child{border-bottom:0}
+.item .mini{width:64px;height:64px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.item .mini img{width:86%;height:86%;object-fit:contain}
+.item b{display:block;font-family:var(--d);font-weight:600;font-size:15px;letter-spacing:.03em;color:var(--ambar2)}
+.item span{display:block;font-size:13px;color:var(--suave);line-height:1.35;margin-top:2px}
+.item .der{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.item .quitar{font-size:12px;color:var(--tenue);text-decoration:underline}
+.item .paso button{width:30px;height:30px;font-size:17px}
+.item .paso output{min-width:26px;font-size:14px}
+.datos{display:grid;gap:8px;margin-top:16px}
+.datos label{font-size:12.5px;color:var(--tenue);font-weight:500}
+.datos input{width:100%;height:46px;border-radius:12px;border:1px solid var(--linea);background:var(--panel);padding:0 14px;font-size:16px;outline:none;margin-top:4px}
+.datos input:focus{border-color:rgba(255,138,31,.6)}
+.cot-vacia{text-align:center;padding:40px 10px;color:var(--suave)}
+.cot-vacia svg{width:46px;height:46px;color:var(--tenue);margin:0 auto 12px}
+.cot-vacia b{display:block;font-family:var(--d);font-size:21px;text-transform:uppercase;color:var(--texto);margin-bottom:4px}
+.hoja-pie .boton{width:100%;height:52px}
+
+.aviso{position:fixed;left:50%;top:84px;z-index:90;transform:translate(-50%,-14px);opacity:0;background:var(--texto);color:var(--noche);font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;transition:.35s var(--ease);pointer-events:none;white-space:nowrap}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+
+.revela{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.revela.ver{opacity:1;transform:none}
+
+/* ---------- tablet y compu ---------- */
+@media (max-width:379px){.btn-cot .txt{display:none}}
+@media (min-width:640px){
+  .rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .confianza{grid-template-columns:repeat(3,1fr)}
+  .segmentos{grid-template-columns:repeat(3,1fr)}
+  .porque{grid-template-columns:repeat(2,1fr)}
+  .medios{grid-template-columns:repeat(2,1fr)}
+  .hero-txt{padding:10px 36px 36px}
+}
+@media (min-width:980px){
+  nav{display:flex}
+  .hero-caja{min-height:620px;display:flex;align-items:center;background:none}
+  .media{position:absolute;inset:0;aspect-ratio:auto;z-index:-1}
+  .media::after{background:linear-gradient(90deg,rgba(6,10,19,.93) 0%,rgba(6,10,19,.7) 38%,rgba(6,10,19,.1) 70%)}
+  .hero-txt{padding:56px}
+  .segmentos{grid-template-columns:repeat(6,1fr)}
+  .porque{grid-template-columns:repeat(4,1fr)}
+  .catalogo{grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+  .lateral{display:block;position:sticky;top:92px}
+  .lateral h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tenue);font-weight:600;margin:0 0 10px 12px}
+  .lateral button{display:flex;justify-content:space-between;width:100%;padding:10px 12px;border-radius:12px;font-size:14.5px;color:var(--suave);text-align:left;transition:background .2s,color .2s}
+  .lateral button small{color:var(--tenue);font-size:12.5px}
+  .lateral button.on{background:var(--panel2);color:var(--texto);font-weight:600}
+  .barra-filtros{top:68px;margin:0;padding:14px 0;border-bottom:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .barra-filtros .chips{display:none}
+  .rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .flotante{display:none}
+  .hoja{left:auto;top:0;bottom:0;right:0;width:460px;max-height:none;border-radius:24px 0 0 24px;transform:translateX(105%)}
+  .hoja.ver{transform:none}
+  .medios{grid-template-columns:repeat(4,1fr)}
+  .contacto{padding:48px}
+}
+@media (min-width:1200px){.rejilla{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (hover:hover) and (pointer:fine){
+  nav a:hover{color:var(--texto)}
+  .btn-cot:hover,.boton:hover{transform:translateY(-2px)}
+  .boton.sec:hover{border-color:var(--texto)}
+  .seg:hover{border-color:rgba(255,138,31,.5);transform:translateY(-3px)}
+  .chip:hover,.color:hover{border-color:rgba(238,242,250,.4)}
+  .prod:hover{border-color:rgba(255,138,31,.45);transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
+  .prod:hover .foto img{transform:scale(1.06)}
+  .agregar button:hover{background:rgba(255,138,31,.14)}
+  .agregar button.en:hover{background:var(--ambar2)}
+  .lateral button:hover{color:var(--texto);background:rgba(19,35,66,.6)}
+  .medio:hover{border-color:rgba(255,138,31,.45)}
+  .redes a:hover{background:var(--texto);color:var(--noche)}
+  body.cursor-on,body.cursor-on a,body.cursor-on button,body.cursor-on .foto{cursor:none}
+  .cursor{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--ambar);pointer-events:none;z-index:100;transition:width .25s var(--ease),height .25s var(--ease),background .25s,opacity .2s;box-shadow:0 0 18px rgba(255,138,31,.8)}
+  .cursor.grande{width:42px;height:42px;background:rgba(255,138,31,.18)}
+}
+@media (prefers-reduced-motion:reduce){.luz{animation:none!important;opacity:.25!important}.revela{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"><div class="luz r"></div><div class="luz b"></div><div class="luz a"></div><div class="grano"></div></div>
+
+<div class="propuesta"><div class="cont">
+  <p><b>Propuesta de catálogo para Código Ámbar</b> · @evanlux.ia</p>
+  <a href="https://wa.me/526673473354?text=Hola%20Evan%2C%20vi%20la%20propuesta%20de%20cat%C3%A1logo%20para%20C%C3%B3digo%20%C3%81mbar%20y%20me%20interesa." target="_blank" rel="noopener">Lo quiero</a>
+</div></div>
+
+<header><div class="cont">
+  <a class="marca" href="#inicio" aria-label="Código Ámbar, inicio"><img src="img/escudo.png" alt=""><span>Código <em>Ámbar</em></span></a>
+  <nav aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#equipamos">Equipamos</a><a href="#porque">Por qué nosotros</a><a href="#contacto">Contacto</a></nav>
+  <button class="btn-cot" id="abrir-cot" aria-label="Ver mi cotización"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg><span class="txt">Cotización</span><span class="n" id="cuenta">0</span></button>
+</div></header>
+
+<main id="inicio">
+  <section class="hero"><div class="cont">
+    <div class="hero-caja">
+      <div class="media"><img class="poster" src="img/intro.jpg" alt=""><video id="video" muted loop playsinline preload="metadata" poster="img/intro.jpg" aria-hidden="true"></video></div>
+      <div class="hero-txt">
+        <span class="ceja"><i><b></b><b></b></i>Torretas · Sirenas · Iluminación LED</span>
+        <h1>Equipo de <em>emergencia</em> para cada unidad</h1>
+        <p>Venta, instalación y asesoría en torretas, sirenas, estrobos y luces LED para patrullas, ambulancias, motos, grúas, montacargas y flotillas.</p>
+        <div class="botones">
+          <a class="boton prim" href="#catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Explorar catálogo</a>
+          <a class="boton sec" id="wa-hero" href="https://wa.me/525549893248" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Hablar con un asesor</a>
+        </div>
+      </div>
+    </div>
+    <div class="confianza">
+      <div class="conf revela"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><b>Hasta 5 años de garantía</b><span>En todos nuestros productos</span></div></div>
+      <div class="conf revela"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div><div><b>Envío gratis</b><span>A todo el país</span></div></div>
+      <div class="conf revela"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></div><div><b>Mejoramos tu cotización</b><span>¡Garantizado!</span></div></div>
+    </div>
+    <div class="marcas revela"><small>Trabajamos marcas como</small><span>Whelen</span><span>Federal Signal</span><span>STL</span><span>Epcom</span><span>ECCO</span></div>
+  </div></section>
+
+  <section class="seccion" id="equipamos"><div class="cont">
+    <div class="tit revela"><div><small>¿Qué unidad vas a equipar?</small><h2>Equipamos</h2></div><p>Elige tu tipo de unidad y te llevamos directo a lo que necesitas.</p></div>
+    <div class="segmentos">
+      <button class="seg revela" data-ir="torretas" data-color="Rojo/Azul" style="--c:rgba(58,120,255,.35)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 10l2 5v3H3z"/><path d="M9 8.6V6h6v2.6"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><div><b>Patrullas</b><span>Torretas rojo/azul</span></div></button>
+      <button class="seg revela" data-ir="emergencia" style="--c:rgba(232,48,58,.35)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16V8a1 1 0 0 1 1-1h11v9"/><path d="M14 10h4l4 4v2h-8"/><path d="M7 9v4M5 11h4"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><div><b>Ambulancias</b><span>Luces de emergencia</span></div></button>
+      <button class="seg revela" data-ir="moto" style="--c:rgba(58,120,255,.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M8.5 16.5h5l3-6H11l-2.5 6M14 6h3l1.5 4.5"/></svg><div><b>Motos</b><span>Torretas y sirenas</span></div></button>
+      <button class="seg revela" data-ir="torretas" data-color="Ámbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V9h8l2 4h4V9h3l3 4v4z"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="18" cy="17.5" r="1.6"/><path d="M14 9l5-5"/></svg><div><b>Grúas</b><span>Torretas ámbar</span></div></button>
+      <button class="seg revela" data-ir="reversa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6h3v8h5l2-4h3l3 5v3z"/><circle cx="8" cy="18.5" r="1.4"/><circle cx="17" cy="18.5" r="1.4"/></svg><div><b>Montacargas</b><span>Alarmas de reversa</span></div></button>
+      <button class="seg revela" data-ir="mini" style="--c:rgba(255,179,71,.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><div><b>Seguridad privada</b><span>Mini torretas</span></div></button>
+    </div>
+  </div></section>
+
+  <section class="seccion" id="catalogo"><div class="cont">
+    <div class="tit revela"><div><small>Sin precios · cotiza lo que necesites</small><h2>Catálogo</h2></div><p>Agrega los productos a tu cotización y mándala por WhatsApp. Un asesor te responde con el mejor precio.</p></div>
+    <div class="catalogo">
+      <aside class="lateral" aria-label="Categorías"><h4>Categorías</h4><div id="lat"></div></aside>
+      <div>
+        <div class="barra-filtros">
+          <div class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Busca por modelo, producto o característica…" autocomplete="off" aria-label="Buscar productos"></div>
+          <div class="chips" id="chips"></div>
+          <div class="colores" id="colores"></div>
+        </div>
+        <div class="resumen"><span id="res"></span><span id="limpiar" hidden><button class="chip" style="height:30px">Limpiar filtros</button></span></div>
+        <div class="rejilla" id="rejilla"></div>
+        <div class="mas"><button class="boton sec" id="vermas" hidden>Ver más productos</button></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="seccion" id="porque"><div class="cont">
+    <div class="tit revela"><div><small>Por qué Código Ámbar</small><h2>Equipa con confianza</h2></div></div>
+    <div class="porque">
+      <div class="pq revela"><div class="num">+300</div><b>Productos</b><p>Iluminación vehicular, sirenas, bocinas, radiocomunicación y accesorios de seguridad.</p></div>
+      <div class="pq revela"><div class="num">5 años</div><b>De garantía</b><p>Hasta 5 años de garantía en todos nuestros productos.</p></div>
+      <div class="pq revela"><div class="num">0 $</div><b>Envío</b><p>Enviamos gratis a todo el país, sin importar dónde esté tu flotilla.</p></div>
+      <div class="pq revela"><div class="num">1 a 1</div><b>Asesoría e instalación</b><p>Te asesoramos para elegir el equipo correcto y lo instalamos con cita previa.</p></div>
+    </div>
+  </div></section>
+
+  <section class="seccion" id="contacto"><div class="cont">
+    <div class="contacto revela">
+      <h2>¿Listo para cotizar?</h2>
+      <p>Mándanos tu lista y te respondemos rápido. Si eres mayorista, pregunta por descuentos especiales.</p>
+      <div class="medios">
+        <a class="medio" href="https://wa.me/525549893248" target="_blank" rel="noopener"><div class="ico wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></div><div><small>WhatsApp</small><b>55 4989 3248</b></div></a>
+        <a class="medio" href="tel:+525556336232"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><small>Ventas</small><b>55 5633 6232</b></div></a>
+        <a class="medio" href="tel:+525521277079"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><small>Ventas</small><b>55 2127 7079</b></div></a>
+        <a class="medio" href="mailto:ventas@codigoambar.com"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><small>Correo</small><b>ventas@codigoambar.com</b></div></a>
+      </div>
+      <div class="redes">
+        <a href="https://www.facebook.com/codigoambar.ca" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a>
+        <a href="https://www.instagram.com/codigoambar3/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com/channel/UCRPe6d18muKgBseKU4tSbhQ" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+        <a href="https://twitter.com/C0dig0_Ambar" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+      </div>
+      <div class="nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Atención en nuestras instalaciones solo con cita previa, para recolectar tus equipos o para instalación. Pídela con tu asesor.</span></div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="cont">
+  <div class="marca"><img src="img/escudo.png" alt=""><span>Código <em>Ámbar</em></span></div>
+  © 2026 Código Ámbar · Iluminación y señalización de emergencia<br>
+  Página hecha por <a href="https://wa.me/526673473354" target="_blank" rel="noopener">Evan Lux</a> · RM Digitals
+</div></footer>
+
+<div class="flotante" id="flotante"><span>Tu cotización · <b id="flot-n">0 productos</b></span><button id="flot-ver">Ver y enviar</button></div>
+
+<div class="velo" id="velo"></div>
+
+<section class="hoja" id="hoja-det" role="dialog" aria-modal="true" aria-label="Detalle del producto">
+  <div class="hoja-cab"><h3>Detalle</h3><button class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="hoja-cuerpo det" id="det"></div>
+  <div class="hoja-pie"><button class="boton prim" id="det-agregar">Agregar a mi cotización</button></div>
+</section>
+
+<section class="hoja" id="hoja-cot" role="dialog" aria-modal="true" aria-label="Mi cotización">
+  <div class="hoja-cab"><h3>Mi cotización</h3><button class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="hoja-cuerpo">
+    <div id="items"></div>
+    <div class="datos" id="datos">
+      <label>Tu nombre<input id="d-nombre" autocomplete="name" placeholder="Ej. Juan Pérez"></label>
+      <label>Empresa o corporación (opcional)<input id="d-empresa" autocomplete="organization" placeholder="Ej. Seguridad Privada del Norte"></label>
+      <label>Ciudad de entrega<input id="d-ciudad" autocomplete="address-level2" placeholder="Ej. Monterrey, N.L."></label>
+    </div>
+  </div>
+  <div class="hoja-pie" id="cot-pie">
+    <a class="boton wa" id="enviar-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar cotización por WhatsApp</a>
+    <a class="boton sec" id="enviar-mail" href="#">Enviar por correo</a>
+  </div>
+</section>
+
+<div class="aviso" id="aviso"></div>
+<div class="cursor" id="cursor" hidden></div>
+
+<script src="productos.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var WA="525549893248", CORREO="ventas@codigoambar.com", CLAVE="codigoambar-cotizacion";
+  var P=window.PRODUCTOS, CATS=window.CATS, porId={};
+  P.forEach(function(p){porId[p.id]=p});
+  var estado={cat:"todo",color:"",q:"",max:24};
+  var cot={}; try{cot=JSON.parse(localStorage.getItem(CLAVE)||"{}")||{}}catch(e){cot={}}
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+  function barra(v){return v==="Rojo"?"linear-gradient(90deg,#e8303a,#ff5c63)":v==="Rojo/Azul"?"linear-gradient(90deg,#e8303a 50%,#3a78ff 50%)":v==="Ámbar"?"":"linear-gradient(90deg,#3a78ff,#8fb2ff)"}
+  var tAviso; function aviso(t){var a=$("#aviso");a.textContent=t;a.classList.add("ver");clearTimeout(tAviso);tAviso=setTimeout(function(){a.classList.remove("ver")},2000)}
+
+  /* video del hero: elige versión según pantalla y no carga si el usuario ahorra datos */
+  var v=$("#video"), ahorro=navigator.connection&&navigator.connection.saveData;
+  if(!ahorro&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    v.src=innerWidth>900?"img/intro.mp4":"img/intro-m.mp4";
+    v.addEventListener("canplay",function(){$(".poster").style.opacity=0},{once:true});
+    var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){});
+  }
+
+  /* categorías */
+  function conteo(id){return id==="todo"?P.length:P.filter(function(p){return p.c===id}).length}
+  var lista=[{id:"todo",n:"Todo el catálogo"}].concat(CATS);
+  $("#lat").innerHTML=lista.map(function(c){return '<button data-cat="'+c.id+'">'+esc(c.n)+'<small>'+conteo(c.id)+'</small></button>'}).join("");
+  $("#chips").innerHTML=lista.map(function(c){return '<button class="chip" data-cat="'+c.id+'">'+esc(c.id==="todo"?"Todo":c.n)+'</button>'}).join("");
+
+  function filtrados(){
+    var q=norm(estado.q).split(/\s+/).filter(Boolean);
+    return P.filter(function(p){
+      if(estado.cat!=="todo"&&p.c!==estado.cat)return false;
+      if(estado.color&&p.v!==estado.color)return false;
+      if(q.length){var h=norm(p.m+" "+p.t+" "+p.s+" "+p.v+" "+(p.b||"")+" "+(CATS.find(function(c){return c.id===p.c})||{}).n);
+        for(var i=0;i<q.length;i++)if(h.indexOf(q[i])<0)return false}
+      return true});
+  }
+  function pintarColores(){
+    var base=P.filter(function(p){return estado.cat==="todo"||p.c===estado.cat});
+    var vs=["Ámbar","Rojo","Rojo/Azul"].filter(function(x){return base.some(function(p){return p.v===x})});
+    if(estado.color&&vs.indexOf(estado.color)<0)estado.color="";
+    var col={"Ámbar":"var(--ambar)","Rojo":"var(--rojo)","Rojo/Azul":"linear-gradient(90deg,var(--rojo) 50%,var(--azulluz) 50%)"};
+    $("#colores").innerHTML=vs.length>1?['<button class="color'+(estado.color?"":" on")+'" data-color="">Todos los colores</button>'].concat(vs.map(function(x){return '<button class="color'+(estado.color===x?" on":"")+'" data-color="'+x+'"><i style="background:'+col[x]+'"></i>'+x+'</button>'})).join(""):"";
+  }
+  function tarjeta(p){
+    var en=!!cot[p.id];
+    return '<article class="prod" data-id="'+p.id+'" style="--barra:'+(barra(p.v)||"")+'">'+
+      '<div class="foto" data-ver><img src="img/p/'+p.f+'.jpg" alt="'+esc(p.t)+' '+esc(p.m)+'" loading="lazy" width="280" height="280">'+(p.g?'<span class="gar">'+p.g+' años garantía</span>':'')+'</div>'+
+      '<div class="info"><span class="mod">'+esc(p.m)+'</span><h3>'+esc(p.t)+'</h3>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+
+      '<div class="agregar"><button data-add class="'+(en?"en":"")+'">'+(en?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>En cotización':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Agregar')+'</button></div></div></article>';
+  }
+  function pintar(){
+    var r=filtrados();
+    $$("[data-cat]").forEach(function(b){b.classList.toggle("on",b.dataset.cat===estado.cat)});
+    pintarColores();
+    var n=Math.min(r.length,estado.max);
+    $("#rejilla").innerHTML=r.length?r.slice(0,n).map(tarjeta).join(""):'<div class="vacio"><b>Sin resultados</b>Prueba con otra palabra o escríbenos: lo conseguimos.</div>';
+    $("#res").innerHTML="<b>"+r.length+"</b> producto"+(r.length===1?"":"s");
+    $("#vermas").hidden=r.length<=n; $("#vermas").textContent="Ver más productos ("+(r.length-n)+")";
+    $("#limpiar").hidden=!(estado.cat!=="todo"||estado.color||estado.q);
+  }
+  function irCatalogo(){var y=$("#catalogo").getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:"smooth"})}
+
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-cat]"); if(b){estado.cat=b.dataset.cat;estado.max=24;pintar();if(b.closest(".lateral"))irCatalogo();return}
+    var c=e.target.closest("[data-color]"); if(c&&c.closest("#colores")){estado.color=c.dataset.color;estado.max=24;pintar();return}
+    var s=e.target.closest(".seg"); if(s){estado.cat=s.dataset.ir;estado.color=s.dataset.color||"";estado.q="";$("#q").value="";estado.max=24;pintar();irCatalogo();return}
+    var a=e.target.closest("[data-add]"); if(a){var id=+a.closest(".prod").dataset.id;alternar(id);return}
+    var f=e.target.closest("[data-ver]"); if(f){abrirDetalle(+f.closest(".prod").dataset.id);return}
+    if(e.target.closest("[data-cerrar]")||e.target===$("#velo")){cerrar();return}
+  });
+  $("#limpiar").addEventListener("click",function(){estado={cat:"todo",color:"",q:"",max:24};$("#q").value="";pintar()});
+  $("#vermas").addEventListener("click",function(){estado.max+=24;pintar()});
+  var tq;$("#q").addEventListener("input",function(e){clearTimeout(tq);tq=setTimeout(function(){estado.q=e.target.value;estado.max=24;pintar()},160)});
+
+  /* cotización */
+  function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(cot))}catch(e){}}
+  function total(){return Object.keys(cot).length}
+  function actualizarCuenta(animar){
+    var n=total(); $("#cuenta").textContent=n;
+    $("#flot-n").textContent=n+(n===1?" producto":" productos");
+    $("#flotante").classList.toggle("ver",n>0);
+    if(animar){var bc=$("#abrir-cot");bc.classList.remove("pulso");void bc.offsetWidth;bc.classList.add("pulso")}
+  }
+  function alternar(id,cant){
+    if(cot[id]&&cant==null){delete cot[id];aviso("Quitado de tu cotización")}
+    else{cot[id]=cant||cot[id]||1;aviso("✓ Agregado a tu cotización")}
+    guardar();actualizarCuenta(true);
+    var card=$('.prod[data-id="'+id+'"]'); if(card)card.outerHTML=tarjeta(porId[id]);
+    if($("#hoja-cot").classList.contains("ver"))pintarCot();
+  }
+
+  var detId=null, detCant=1;
+  function abrirDetalle(id){
+    var p=porId[id];detId=id;detCant=cot[id]||1;
+    var cat=(CATS.find(function(c){return c.id===p.c})||{}).n;
+    $("#det").innerHTML='<div class="det-foto"><img src="img/p/'+p.f+'.jpg" alt="'+esc(p.t)+'"></div><div class="mod">'+esc(p.m)+'</div><h4>'+esc(p.t)+'</h4>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+
+      '<div class="etiquetas"><span>'+esc(cat)+'</span>'+(p.v?'<span>'+esc(p.v)+'</span>':'')+(p.g?'<span class="a">'+p.g+' años de garantía</span>':'')+(p.b?'<span>'+esc(p.b)+'</span>':'')+'<span class="a">Envío gratis</span></div>'+
+      '<div class="cant"><span>Cantidad</span><div class="paso"><button data-menos aria-label="Menos">−</button><output id="det-n">'+detCant+'</output><button data-mas aria-label="Más">+</button></div></div>';
+    $("#det-agregar").textContent=cot[id]?"Actualizar cotización":"Agregar a mi cotización";
+    abrir("#hoja-det");
+  }
+  $("#det").addEventListener("click",function(e){
+    if(e.target.closest("[data-mas]"))detCant=Math.min(999,detCant+1);
+    else if(e.target.closest("[data-menos]"))detCant=Math.max(1,detCant-1); else return;
+    $("#det-n").textContent=detCant;
+  });
+  $("#det-agregar").addEventListener("click",function(){alternar(detId,detCant);cerrar()});
+
+  function pintarCot(){
+    var ids=Object.keys(cot);
+    $("#datos").hidden=$("#cot-pie").hidden=!ids.length;
+    $("#items").innerHTML=ids.length?ids.map(function(id){var p=porId[id];if(!p)return"";
+      return '<div class="item" data-id="'+id+'"><div class="mini"><img src="img/p/'+p.f+'.jpg" alt=""></div><div><b>'+esc(p.m)+'</b><span>'+esc(p.t)+'</span></div><div class="der"><div class="paso"><button data-imenos aria-label="Menos">−</button><output>'+cot[id]+'</output><button data-imas aria-label="Más">+</button></div><button class="quitar" data-iquitar>Quitar</button></div></div>'}).join("")
+      :'<div class="cot-vacia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/></svg><b>Tu cotización está vacía</b>Agrega productos del catálogo y te mandamos el mejor precio.</div>';
+    enlaces();
+  }
+  $("#items").addEventListener("click",function(e){
+    var it=e.target.closest(".item");if(!it)return;var id=it.dataset.id;
+    if(e.target.closest("[data-imas]"))cot[id]=Math.min(999,cot[id]+1);
+    else if(e.target.closest("[data-imenos]"))cot[id]=Math.max(1,cot[id]-1);
+    else if(e.target.closest("[data-iquitar]")){delete cot[id];var card=$('.prod[data-id="'+id+'"]');if(card)card.outerHTML=tarjeta(porId[id])}
+    else return;
+    guardar();actualizarCuenta(false);pintarCot();
+  });
+  function mensaje(){
+    var l=["Hola Código Ámbar 👋, quiero cotizar lo siguiente:",""];
+    Object.keys(cot).forEach(function(id){var p=porId[id];if(p)l.push("• "+cot[id]+" × "+p.m+" – "+p.t+(p.v?" ("+p.v+")":""))});
+    var n=$("#d-nombre").value.trim(),em=$("#d-empresa").value.trim(),ci=$("#d-ciudad").value.trim();
+    l.push("");if(n)l.push("Nombre: "+n);if(em)l.push("Empresa: "+em);if(ci)l.push("Ciudad de entrega: "+ci);
+    l.push("","(Enviado desde el catálogo en línea)");return l.join("\n");
+  }
+  function enlaces(){
+    var m=mensaje();
+    $("#enviar-wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);
+    $("#enviar-mail").href="mailto:"+CORREO+"?subject="+encodeURIComponent("Solicitud de cotización")+"&body="+encodeURIComponent(m);
+  }
+  ["#d-nombre","#d-empresa","#d-ciudad"].forEach(function(s){$(s).addEventListener("input",enlaces)});
+
+  function abrir(sel){$$(".hoja").forEach(function(h){h.classList.remove("ver")});$(sel).classList.add("ver");$("#velo").classList.add("ver");document.body.style.overflow="hidden"}
+  function cerrar(){$$(".hoja").forEach(function(h){h.classList.remove("ver")});$("#velo").classList.remove("ver");document.body.style.overflow=""}
+  addEventListener("keydown",function(e){if(e.key==="Escape")cerrar()});
+  $("#abrir-cot").addEventListener("click",function(){pintarCot();abrir("#hoja-cot")});
+  $("#flot-ver").addEventListener("click",function(){pintarCot();abrir("#hoja-cot")});
+  $("#wa-hero").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Código Ámbar 👋, quiero asesoría para equipar mi unidad.");
+
+  /* revelados */
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("ver");io.unobserve(x.target)}})},{threshold:.1});
+    $$(".revela").forEach(function(el,i){el.style.transitionDelay=(i%6)*55+"ms";io.observe(el)})}
+  else $$(".revela").forEach(function(el){el.classList.add("ver")});
+
+  /* cursor propio en compu */
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+    var cu=$("#cursor");cu.hidden=false;document.body.classList.add("cursor-on");
+    var x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+    addEventListener("mousemove",function(e){x=e.clientX;y=e.clientY});
+    (function loop(){cx+=(x-cx)*.24;cy+=(y-cy)*.24;cu.style.transform="translate("+cx+"px,"+cy+"px) translate(-50%,-50%)";requestAnimationFrame(loop)})();
+    document.addEventListener("mouseover",function(e){cu.classList.toggle("grande",!!e.target.closest("a,button,.foto,input"))});
+  }
+
+  pintar();actualizarCuenta(false);
+})();
+</script>
+</body>
+</html>
