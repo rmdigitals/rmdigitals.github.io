@@ -245,6 +245,21 @@ footer a{color:var(--texto);font-weight:600}
 .revela.ver{opacity:1;transform:none}
 
 /* ---------- tablet y compu ---------- */
+
+/* sonido y subtítulos del video */
+.sonido{position:absolute;right:14px;top:14px;z-index:3;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px 0 14px;border-radius:999px;background:rgba(6,10,19,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(238,242,250,.22);font-size:13.5px;font-weight:600;transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.sonido .ondas{display:inline-flex;align-items:center;gap:2.5px;height:16px}
+.sonido .ondas i{width:3px;height:5px;border-radius:2px;background:var(--ambar2);transition:height .2s}
+.sonido.on{background:var(--ambar);color:#1a0d00;border-color:var(--ambar)}
+.sonido.on .ondas i{background:#1a0d00;animation:onda .9s ease-in-out infinite}
+.sonido.on .ondas i:nth-child(2){animation-delay:.15s}.sonido.on .ondas i:nth-child(3){animation-delay:.3s}.sonido.on .ondas i:nth-child(4){animation-delay:.45s}
+.sonido:not(.on){animation:llama 2.4s ease-in-out 1.5s 3}
+@keyframes onda{0%,100%{height:4px}50%{height:16px}}
+@keyframes llama{0%,100%{box-shadow:0 0 0 0 rgba(255,138,31,0)}50%{box-shadow:0 0 0 8px rgba(255,138,31,.25)}}
+.subs{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;text-align:center;font-size:12.5px;font-weight:500;line-height:1.4;padding:7px 12px;border-radius:10px;background:rgba(6,10,19,.7);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.subs.ver{opacity:1}
+@media (min-width:980px){.subs{left:auto;right:28px;bottom:26px;max-width:420px;text-align:left;font-size:14.5px}.sonido{right:24px;top:22px}}
+@media (hover:hover) and (pointer:fine){.sonido:hover{transform:translateY(-2px);border-color:var(--ambar)}}
 @media (max-width:379px){.btn-cot .txt{display:none}}
 @media (min-width:640px){
   .rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -315,7 +330,9 @@ footer a{color:var(--texto);font-weight:600}
 <main id="inicio">
   <section class="hero"><div class="cont">
     <div class="hero-caja">
-      <div class="media"><img class="poster" src="img/intro.jpg" alt=""><video id="video" muted loop playsinline preload="metadata" poster="img/intro.jpg" aria-hidden="true"></video></div>
+      <div class="media"><img class="poster" src="img/intro.jpg" alt=""><video id="video" muted loop playsinline preload="metadata" poster="img/intro.jpg" aria-label="Video de presentación de Código Ámbar"></video>
+        <p class="subs" id="subs" aria-live="off"></p>
+        <button class="sonido" id="sonido" aria-label="Escuchar el video con sonido"><span class="ondas"><i></i><i></i><i></i><i></i></span><span class="lbl">Escuchar</span></button></div>
       <div class="hero-txt">
         <span class="ceja"><i><b></b><b></b></i>Torretas · Sirenas · Iluminación LED</span>
         <h1>Equipo de <em>emergencia</em> para cada unidad</h1>
@@ -447,11 +464,22 @@ footer a{color:var(--texto);font-weight:600}
 
   /* video del hero: elige versión según pantalla y no carga si el usuario ahorra datos */
   var v=$("#video"), ahorro=navigator.connection&&navigator.connection.saveData;
-  if(!ahorro&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
-    v.src=innerWidth>900?"img/intro.mp4":"img/intro-m.mp4";
-    v.addEventListener("canplay",function(){$(".poster").style.opacity=0},{once:true});
-    var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){});
-  }
+  function cargarVideo(){if(!v.getAttribute("src")){v.src=innerWidth>900?"img/intro.mp4":"img/intro-m.mp4";v.addEventListener("canplay",function(){$(".poster").style.opacity=0},{once:true})}}
+  if(!ahorro&&!matchMedia("(prefers-reduced-motion:reduce)").matches){cargarVideo();var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
+
+  /* voz del video + subtítulos */
+  var LINEAS=[[0,3.6,"Que tu unidad se vea, destaque y esté preparada para cada servicio."],[3.6,8,"Equípala con torretas de gran potencia, sirenas e iluminación profesional de Código Ámbar."],[8,13,"Soluciones para vehículos de emergencia y seguridad que exigen rendimiento y confianza."],[13,16,"Código Ámbar: equipamiento para profesionales."]];
+  var subs=$("#subs"),bs=$("#sonido"),actual="";
+  v.addEventListener("timeupdate",function(){var t=v.currentTime,l=LINEAS.filter(function(x){return t>=x[0]&&t<x[1]})[0],txt=l?l[2]:"";
+    if(txt!==actual){actual=txt;subs.classList.remove("ver");setTimeout(function(){subs.textContent=txt;if(txt)subs.classList.add("ver")},txt?150:0)}});
+  function silenciar(){v.muted=true;v.loop=true;bs.classList.remove("on");$(".lbl",bs).textContent="Escuchar";bs.setAttribute("aria-label","Escuchar el video con sonido")}
+  bs.addEventListener("click",function(){
+    if(!v.muted){silenciar();return}
+    cargarVideo();v.muted=false;v.loop=false;v.currentTime=0;var p2=v.play();if(p2&&p2.catch)p2.catch(function(){});
+    bs.classList.add("on");$(".lbl",bs).textContent="Silenciar";bs.setAttribute("aria-label","Silenciar el video");
+  });
+  v.addEventListener("ended",function(){silenciar();v.currentTime=0;var p3=v.play();if(p3&&p3.catch)p3.catch(function(){})});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(es){if(!es[0].isIntersecting&&!v.muted)silenciar()},{threshold:.15}).observe($(".hero-caja"));
 
   /* categorías */
   function conteo(id){return id==="todo"?P.length:P.filter(function(p){return p.c===id}).length}
