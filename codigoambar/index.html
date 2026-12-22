@@ -150,9 +150,18 @@ nav a{transition:color .2s}
 .prod h3{font-size:13.5px;font-weight:500;line-height:1.35;color:var(--texto)}
 .prod p{font-size:12px;line-height:1.4;color:var(--tenue);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .prod .agregar{margin-top:auto;padding-top:10px}
-.agregar button{width:100%;height:42px;border-radius:12px;border:1px solid rgba(255,138,31,.5);color:var(--ambar2);font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s,color .2s}
-.agregar button svg{width:17px;height:17px}
-.agregar button.en{background:var(--ambar);color:#1a0d00;border-color:var(--ambar)}
+.agregar>button{width:100%;height:42px;border-radius:999px;border:0;background:linear-gradient(180deg,#ff9a33,var(--ambar));color:#fff;box-shadow:0 8px 20px -8px rgba(255,138,31,.75),inset 0 1px 0 rgba(255,255,255,.25);font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s,color .2s}
+.agregar>button svg{width:17px;height:17px}
+.agregar>button:active{transform:scale(.97)}
+.contador{display:flex;align-items:center;justify-content:space-between;height:42px;border-radius:999px;border:1px solid rgba(255,138,31,.55);background:rgba(255,138,31,.1);padding:0 4px}
+.contador button{width:36px;height:34px;border-radius:999px;display:grid;place-items:center;font-size:20px;font-weight:600;color:var(--ambar2);transition:background .2s}
+.contador output{font-weight:700;font-size:16px;color:var(--texto);min-width:28px;text-align:center}
+.prod.en{border-color:var(--ambar);box-shadow:0 0 0 1px var(--ambar),0 14px 34px -14px rgba(255,138,31,.55)}
+.prod.en .foto img{opacity:.45;filter:saturate(.7)}
+.prod.en .foto::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,138,31,.22),rgba(255,138,31,.06) 70%)}
+.prod .ok{position:absolute;left:50%;top:50%;z-index:2;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;background:var(--ambar);color:#fff;box-shadow:0 10px 26px -6px rgba(255,138,31,.8);animation:okpop .35s var(--ease)}
+.prod .ok svg{width:26px;height:26px}
+@keyframes okpop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 .mas{display:flex;justify-content:center;margin-top:20px}
 .vacio{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--suave)}
 .vacio b{display:block;font-family:var(--d);font-size:22px;text-transform:uppercase;color:var(--texto);margin-bottom:6px}
@@ -187,11 +196,16 @@ footer .marca{justify-content:center;margin-bottom:10px;color:var(--texto)}
 footer a{color:var(--texto);font-weight:600}
 
 /* ---------- barra flotante de cotización (móvil) ---------- */
-.flotante{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(19,35,66,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,138,31,.35);box-shadow:0 20px 50px -14px rgba(0,0,0,.8);transform:translateY(140%);transition:transform .45s var(--ease)}
+.flotante{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:999px;background:linear-gradient(135deg,#ff9a33,#ff6a00);color:#fff;box-shadow:0 18px 40px -12px rgba(255,106,0,.75),0 0 0 1px rgba(255,255,255,.12) inset;transform:translateY(160%);transition:transform .45s var(--ease)}
 .flotante.ver{transform:none}
-.flotante span{font-size:14px;font-weight:500}
-.flotante b{color:var(--ambar2)}
-.flotante button{height:44px;padding:0 18px;border-radius:999px;background:var(--ambar);color:#1a0d00;font-weight:700;font-size:14px}
+.flotante .fl-ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.16)}
+.flotante .fl-ico svg{width:24px;height:24px}
+.flotante .fl-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;padding-right:4px}
+.flotante small{font-size:10.5px;font-weight:700;letter-spacing:.12em;opacity:.9}
+.flotante b{font-size:17px;font-weight:800;color:#fff}
+.flotante .fl-num{min-width:30px;height:30px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:#fff;color:#ff6a00;font-weight:800;font-size:14px}
+.flotante.pulso{animation:flpulso .5s var(--ease)}
+@keyframes flpulso{40%{transform:scale(1.08)}}
 
 /* ---------- modal producto y panel de cotización ---------- */
 .velo{position:fixed;inset:0;z-index:60;background:rgba(2,4,9,.66);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
@@ -233,6 +247,15 @@ footer a{color:var(--texto);font-weight:600}
 .datos label{font-size:12.5px;color:var(--tenue);font-weight:500}
 .datos input{width:100%;height:46px;border-radius:12px;border:1px solid var(--linea);background:var(--panel);padding:0 14px;font-size:16px;outline:none;margin-top:4px}
 .datos input:focus{border-color:rgba(255,138,31,.6)}
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tipo>span{grid-column:1/-1;font-size:12.5px;color:var(--tenue);font-weight:500}
+.tipo .op{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 12px;border-radius:12px;border:1px solid var(--linea);background:var(--panel);font-size:14px;font-weight:600;color:var(--texto);cursor:pointer;line-height:1.25;transition:border-color .2s,background .2s}
+.tipo .op small{font-weight:500;color:var(--tenue)}
+.tipo .op input{position:absolute;opacity:0;width:0;height:0;margin:0}
+.tipo .op i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(238,242,250,.35);position:relative}
+.tipo .op:has(input:checked){border-color:var(--ambar);background:rgba(255,138,31,.1)}
+.tipo .op:has(input:checked) i{border-color:var(--ambar)}
+.tipo .op:has(input:checked) i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ambar)}
 .cot-vacia{text-align:center;padding:40px 10px;color:var(--suave)}
 .cot-vacia svg{width:46px;height:46px;color:var(--tenue);margin:0 auto 12px}
 .cot-vacia b{display:block;font-family:var(--d);font-size:21px;text-transform:uppercase;color:var(--texto);margin-bottom:4px}
@@ -286,7 +309,7 @@ footer a{color:var(--texto);font-weight:600}
   .barra-filtros{top:68px;margin:0;padding:14px 0;border-bottom:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
   .barra-filtros .chips{display:none}
   .rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .flotante{display:none}
+  .flotante{right:28px;bottom:28px}
   .hoja{left:auto;top:0;bottom:0;right:0;width:460px;max-height:none;border-radius:24px 0 0 24px;transform:translateX(105%)}
   .hoja.ver{transform:none}
   .medios{grid-template-columns:repeat(4,1fr)}
@@ -301,8 +324,8 @@ footer a{color:var(--texto);font-weight:600}
   .chip:hover,.color:hover{border-color:rgba(238,242,250,.4)}
   .prod:hover{border-color:rgba(255,138,31,.45);transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
   .prod:hover .foto img{transform:scale(1.06)}
-  .agregar button:hover{background:rgba(255,138,31,.14)}
-  .agregar button.en:hover{background:var(--ambar2)}
+  .agregar>button:hover{filter:brightness(1.08)}
+  .contador button:hover{background:rgba(255,138,31,.18)}
   .lateral button:hover{color:var(--texto);background:rgba(19,35,66,.6)}
   .medio:hover{border-color:rgba(255,138,31,.45)}
   .redes a:hover{background:var(--texto);color:var(--noche)}
@@ -417,7 +440,7 @@ footer a{color:var(--texto);font-weight:600}
   Página hecha por <a href="https://wa.me/526673473354" target="_blank" rel="noopener">Evan Lux</a> · RM Digitals
 </div></footer>
 
-<div class="flotante" id="flotante"><span>Tu cotización · <b id="flot-n">0 productos</b></span><button id="flot-ver">Ver y enviar</button></div>
+<button class="flotante" id="flotante" aria-label="Ver mi cotización"><span class="fl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg></span><span class="fl-txt"><small>MI COTIZACIÓN</small><b id="flot-n">0 productos</b></span><span class="fl-num" id="flot-c">0</span></button>
 
 <div class="velo" id="velo"></div>
 
@@ -434,6 +457,10 @@ footer a{color:var(--texto);font-weight:600}
     <div class="datos" id="datos">
       <label>Tu nombre<input id="d-nombre" autocomplete="name" placeholder="Ej. Juan Pérez"></label>
       <label>Empresa o corporación (opcional)<input id="d-empresa" autocomplete="organization" placeholder="Ej. Seguridad Privada del Norte"></label>
+      <div class="tipo" role="radiogroup" aria-label="¿Qué necesitas?"><span>¿Qué necesitas?</span>
+        <label class="op"><input type="radio" name="tipo" value="Solo equipo (envío)" checked><i></i><span>Solo equipo <small>(envío)</small></span></label>
+        <label class="op"><input type="radio" name="tipo" value="Equipo con instalación"><i></i><span>Equipo con instalación</span></label>
+      </div>
       <label>Ciudad de entrega<input id="d-ciudad" autocomplete="address-level2" placeholder="Ej. Monterrey, N.L."></label>
     </div>
   </div>
@@ -504,11 +531,11 @@ footer a{color:var(--texto);font-weight:600}
     $("#colores").innerHTML=vs.length>1?['<button class="color'+(estado.color?"":" on")+'" data-color="">Todos los colores</button>'].concat(vs.map(function(x){return '<button class="color'+(estado.color===x?" on":"")+'" data-color="'+x+'"><i style="background:'+col[x]+'"></i>'+x+'</button>'})).join(""):"";
   }
   function tarjeta(p){
-    var en=!!cot[p.id];
-    return '<article class="prod" data-id="'+p.id+'" style="--barra:'+(barra(p.v)||"")+'">'+
-      '<div class="foto" data-ver><img src="img/p/'+p.f+'.jpg" alt="'+esc(p.t)+' '+esc(p.m)+'" loading="lazy" width="280" height="280">'+(p.g?'<span class="gar">'+p.g+' años garantía</span>':'')+'</div>'+
+    var n=cot[p.id]||0;
+    return '<article class="prod'+(n?" en":"")+'" data-id="'+p.id+'" style="--barra:'+(barra(p.v)||"")+'">'+
+      '<div class="foto" data-ver><img src="img/p/'+p.f+'.jpg" alt="'+esc(p.t)+' '+esc(p.m)+'" loading="lazy" width="280" height="280">'+(p.g?'<span class="gar">'+p.g+' años garantía</span>':'')+(n?'<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>':'')+'</div>'+
       '<div class="info"><span class="mod">'+esc(p.m)+'</span><h3>'+esc(p.t)+'</h3>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+
-      '<div class="agregar"><button data-add class="'+(en?"en":"")+'">'+(en?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>En cotización':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Agregar')+'</button></div></div></article>';
+      '<div class="agregar">'+(n?'<div class="contador"><button data-cmenos aria-label="Menos">−</button><output>'+n+'</output><button data-cmas aria-label="Más">+</button></div>':'<button data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Agregar</button>')+'</div></div></article>';
   }
   function pintar(){
     var r=filtrados();
@@ -527,6 +554,9 @@ footer a{color:var(--texto);font-weight:600}
     var c=e.target.closest("[data-color]"); if(c&&c.closest("#colores")){estado.color=c.dataset.color;estado.max=24;pintar();return}
     var s=e.target.closest(".seg"); if(s){estado.cat=s.dataset.ir;estado.color=s.dataset.color||"";estado.q="";$("#q").value="";estado.max=24;pintar();irCatalogo();return}
     var a=e.target.closest("[data-add]"); if(a){var id=+a.closest(".prod").dataset.id;alternar(id);return}
+    var cm=e.target.closest("[data-cmas],[data-cmenos]"); if(cm){var id2=+cm.closest(".prod").dataset.id;
+      if(cm.hasAttribute("data-cmas"))cot[id2]=Math.min(999,(cot[id2]||0)+1); else if(cot[id2]>1)cot[id2]--; else{alternar(id2);return}
+      guardar();actualizarCuenta(false);var cd=$('.prod[data-id="'+id2+'"]');if(cd)cd.querySelector(".contador output").textContent=cot[id2];return}
     var f=e.target.closest("[data-ver]"); if(f){abrirDetalle(+f.closest(".prod").dataset.id);return}
     if(e.target.closest("[data-cerrar]")||e.target===$("#velo")){cerrar();return}
   });
@@ -540,7 +570,8 @@ footer a{color:var(--texto);font-weight:600}
   function actualizarCuenta(animar){
     var n=total(); $("#cuenta").textContent=n;
     $("#flot-n").textContent=n+(n===1?" producto":" productos");
-    $("#flotante").classList.toggle("ver",n>0);
+    $("#flotante").classList.toggle("ver",n>0);$("#flot-c").textContent=n;
+    if(animar){var fl=$("#flotante");fl.classList.remove("pulso");void fl.offsetWidth;fl.classList.add("pulso")}
     if(animar){var bc=$("#abrir-cot");bc.classList.remove("pulso");void bc.offsetWidth;bc.classList.add("pulso")}
   }
   function alternar(id,cant){
@@ -582,13 +613,13 @@ footer a{color:var(--texto);font-weight:600}
     else if(e.target.closest("[data-imenos]"))cot[id]=Math.max(1,cot[id]-1);
     else if(e.target.closest("[data-iquitar]")){delete cot[id];var card=$('.prod[data-id="'+id+'"]');if(card)card.outerHTML=tarjeta(porId[id])}
     else return;
-    guardar();actualizarCuenta(false);pintarCot();
+    guardar();actualizarCuenta(false);pintarCot();var cd2=$('.prod[data-id="'+id+'"]');if(cd2)cd2.outerHTML=tarjeta(porId[id]);
   });
   function mensaje(){
     var l=["Hola Código Ámbar 👋, quiero cotizar lo siguiente:",""];
     Object.keys(cot).forEach(function(id){var p=porId[id];if(p)l.push("• "+cot[id]+" × "+p.m+" – "+p.t+(p.v?" ("+p.v+")":""))});
-    var n=$("#d-nombre").value.trim(),em=$("#d-empresa").value.trim(),ci=$("#d-ciudad").value.trim();
-    l.push("");if(n)l.push("Nombre: "+n);if(em)l.push("Empresa: "+em);if(ci)l.push("Ciudad de entrega: "+ci);
+    var n=$("#d-nombre").value.trim(),em=$("#d-empresa").value.trim(),ci=$("#d-ciudad").value.trim(),tp=($('input[name="tipo"]:checked')||{}).value;
+    l.push("");if(n)l.push("Nombre: "+n);if(em)l.push("Empresa: "+em);if(tp)l.push("Necesito: "+tp);if(ci)l.push("Ciudad de entrega: "+ci);
     l.push("","(Enviado desde el catálogo en línea)");return l.join("\n");
   }
   function enlaces(){
@@ -597,12 +628,13 @@ footer a{color:var(--texto);font-weight:600}
     $("#enviar-mail").href="mailto:"+CORREO+"?subject="+encodeURIComponent("Solicitud de cotización")+"&body="+encodeURIComponent(m);
   }
   ["#d-nombre","#d-empresa","#d-ciudad"].forEach(function(s){$(s).addEventListener("input",enlaces)});
+  $$('input[name="tipo"]').forEach(function(r){r.addEventListener("change",enlaces)});
 
   function abrir(sel){$$(".hoja").forEach(function(h){h.classList.remove("ver")});$(sel).classList.add("ver");$("#velo").classList.add("ver");document.body.style.overflow="hidden"}
   function cerrar(){$$(".hoja").forEach(function(h){h.classList.remove("ver")});$("#velo").classList.remove("ver");document.body.style.overflow=""}
   addEventListener("keydown",function(e){if(e.key==="Escape")cerrar()});
   $("#abrir-cot").addEventListener("click",function(){pintarCot();abrir("#hoja-cot")});
-  $("#flot-ver").addEventListener("click",function(){pintarCot();abrir("#hoja-cot")});
+  $("#flotante").addEventListener("click",function(){pintarCot();abrir("#hoja-cot")});
   $("#wa-hero").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Código Ámbar 👋, quiero asesoría para equipar mi unidad.");
 
   /* revelados */
