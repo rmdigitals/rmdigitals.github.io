@@ -334,6 +334,125 @@ footer a{color:var(--texto);font-weight:600}
   .cursor.grande{width:42px;height:42px;background:rgba(255,138,31,.18)}
 }
 @media (prefers-reduced-motion:reduce){.luz{animation:none!important;opacity:.25!important}.revela{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* ===== herramientas: favoritos, comparador, pegar cotización, aviso inicial, robot ===== */
+.prod .acc{position:absolute;right:8px;top:12px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.prod .acc button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#33405a;box-shadow:0 4px 12px -4px rgba(6,10,19,.35);transition:transform .2s var(--ease),background .2s,color .2s}
+.prod .acc button svg{width:17px;height:17px}
+.prod .acc button.on[data-fav]{color:#e8303a}
+.prod .acc button.on[data-fav] svg{fill:currentColor}
+.prod .acc button.on[data-comp]{background:var(--ambar);color:#fff}
+.prod .acc button:active{transform:scale(.9)}
+.btn-fav{display:none;position:relative;width:44px;height:44px;border-radius:50%;place-items:center;border:1px solid var(--linea);background:rgba(6,10,19,.35);color:var(--texto);margin-left:auto;margin-right:8px}
+.btn-fav svg{width:20px;height:20px}
+.btn-fav .n{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e8303a;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center}
+.btn-fav .n:empty,.btn-fav .n[data-z]{display:none}
+.chip.fav-chip.on,.lateral button.fav-lat.on{color:#fff}
+.chip.fav-chip svg,.lateral .fav-lat svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px;fill:#e8303a;stroke:#e8303a}
+.pegar-cta{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border-radius:16px;border:1px dashed rgba(255,138,31,.55);background:rgba(255,138,31,.07);text-align:left;color:var(--texto);transition:background .2s}
+.pegar-cta .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,138,31,.16);color:var(--ambar)}
+.pegar-cta .ic svg{width:21px;height:21px}
+.pegar-cta b{display:block;font-family:var(--d);font-weight:600;font-size:17px;letter-spacing:.02em;text-transform:uppercase}
+.pegar-cta span{font-size:13px;color:var(--suave)}
+.pegar-cta .fl{margin-left:auto;color:var(--ambar);font-size:20px}
+/* barra del comparador */
+.comp-barra{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:46;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:18px;background:rgba(19,35,66,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,138,31,.4);box-shadow:0 20px 50px -14px rgba(0,0,0,.8);transform:translateY(calc(100% + 120px));transition:transform .45s var(--ease)}
+.comp-barra.ver{transform:none}
+.comp-barra .t{font-size:12.5px;color:var(--suave);font-weight:600;white-space:nowrap}
+.comp-barra .mods{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.comp-barra .mods span{flex:none;display:flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 10px;border-radius:999px;background:var(--panel2);font-size:12.5px;font-weight:600;color:var(--ambar2)}
+.comp-barra .mods button{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--suave);font-size:14px}
+.comp-barra .ir{flex:none;height:40px;padding:0 16px;border-radius:999px;background:var(--ambar);color:#1a0d00;font-weight:700;font-size:13.5px}
+.comp-barra .ir[disabled]{opacity:.45}
+/* tabla comparador */
+.comp-tabla{overflow-x:auto;margin:0 -18px;padding:0 18px}
+.comp-tabla table{border-collapse:separate;border-spacing:0;min-width:100%}
+.comp-tabla th,.comp-tabla td{padding:11px 10px;border-bottom:1px solid var(--linea);font-size:13px;text-align:left;vertical-align:top;min-width:150px;max-width:220px;line-height:1.4}
+.comp-tabla th{position:sticky;left:0;z-index:1;min-width:98px;max-width:110px;background:var(--azul);color:var(--tenue);font-weight:600;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
+.comp-tabla .cf{background:#fff;border-radius:12px;aspect-ratio:1;max-width:170px;display:grid;place-items:center;margin-bottom:8px}
+.comp-tabla .cf img{width:84%;height:84%;object-fit:contain}
+.comp-tabla .cm{font-family:var(--d);font-weight:600;font-size:17px;color:var(--ambar2)}
+.comp-tabla .si{color:#4ade80;font-weight:700}
+.comp-tabla .mejor{color:var(--ambar2);font-weight:700}
+.comp-tabla td .agregar>button,.comp-tabla td .contador{height:38px}
+.comp-tabla .q{display:block;margin-top:8px;font-size:12px;color:var(--tenue);text-decoration:underline}
+/* pegar cotización */
+.pegado{margin-top:18px;padding:14px;border-radius:16px;border:1px dashed rgba(255,138,31,.5);background:rgba(255,138,31,.06)}
+.pegado b{display:block;font-family:var(--d);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+.pegado p{font-size:12.5px;color:var(--suave);margin:4px 0 10px;line-height:1.45}
+.pegado textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid var(--linea);background:var(--panel);padding:12px 14px;font:inherit;font-size:15px;color:var(--texto);resize:vertical;outline:none}
+.pegado textarea:focus{border-color:rgba(255,138,31,.6)}
+.pegado small{display:block;margin-top:8px;font-size:12px;color:var(--tenue)}
+/* aviso inicial */
+.pop{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;background:rgba(3,6,14,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+.pop.ver{opacity:1;pointer-events:auto}
+.pop .caja{position:relative;width:min(420px,100%);border-radius:26px;padding:30px 24px 22px;text-align:center;background:linear-gradient(160deg,#16294d,#0b1528 70%);border:1px solid rgba(255,138,31,.45);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04) inset;overflow:hidden;transform:translateY(18px) scale(.96);transition:transform .45s var(--ease)}
+.pop.ver .caja{transform:none}
+.pop .caja::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--rojo),var(--ambar),var(--azulluz))}
+.pop .esc{width:70px;height:70px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(255,138,31,.12);box-shadow:0 0 0 8px rgba(255,138,31,.06)}
+.pop .esc img{width:44px}
+.pop small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--ambar2);text-transform:uppercase}
+.pop h3{font-family:var(--d);font-weight:700;font-size:34px;line-height:1;text-transform:uppercase;margin:8px 0 10px}
+.pop h3 em{font-style:normal;color:var(--ambar)}
+.pop p{font-size:14.5px;color:var(--suave);line-height:1.5}
+.pop .pts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.pop .pts span{font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--linea);color:var(--texto)}
+.pop .botones{justify-content:center;margin-top:0}
+.pop .boton{height:50px;width:100%}
+.pop .x{position:absolute;right:12px;top:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--suave);background:rgba(255,255,255,.06)}
+.pop .x svg{width:18px;height:18px}
+/* robot asistente */
+.robot-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:47;width:62px;height:62px;border-radius:50%;padding:0;background:#0b1528;border:2px solid var(--ambar);box-shadow:0 14px 32px -10px rgba(255,138,31,.7);transition:transform .3s var(--ease)}
+.robot-btn img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.robot-btn::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(255,138,31,.55);animation:onda 2.2s infinite}
+.robot-btn .punto{position:absolute;right:1px;bottom:3px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2px solid #0b1528}
+@keyframes onda{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.robot-globo{position:fixed;left:14px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:47;max-width:210px;padding:10px 14px;border-radius:16px 16px 16px 4px;background:#fff;color:#0b1528;font-size:13.5px;font-weight:600;line-height:1.3;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);transition:.4s var(--ease);pointer-events:none}
+.comp-barra.ver ~ .robot-globo{bottom:calc(152px + env(safe-area-inset-bottom))}
+.robot-globo.ver{opacity:1;transform:none;pointer-events:auto;cursor:pointer}
+.hoja.chat .hoja-cab{gap:12px;justify-content:flex-start}
+.hoja.chat .hoja-cab .cerrar{margin-left:auto}
+.chat .av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--ambar)}
+.chat .hoja-cab h3{font-size:19px;line-height:1}
+.chat .hoja-cab small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--suave);margin-top:3px}
+.chat .hoja-cab small::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e}
+.mensajes{display:flex;flex-direction:column;gap:10px;min-width:0}
+#chat-cuerpo{overflow-x:hidden}
+.msg{max-width:88%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.45;animation:msgin .35s var(--ease)}
+.msg.bot{align-self:flex-start;background:var(--panel2);border-top-left-radius:6px}
+.msg.yo{align-self:flex-end;background:var(--ambar);color:#1a0d00;font-weight:600;border-top-right-radius:6px}
+.msg b{color:var(--ambar2)}
+@keyframes msgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.escribiendo{align-self:flex-start;display:flex;gap:4px;padding:14px 16px;border-radius:18px;background:var(--panel2)}
+.escribiendo i{width:7px;height:7px;border-radius:50%;background:var(--suave);animation:punt 1s infinite}
+.escribiendo i:nth-child(2){animation-delay:.15s}.escribiendo i:nth-child(3){animation-delay:.3s}
+@keyframes punt{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.opciones{display:flex;flex-wrap:wrap;gap:7px;animation:msgin .35s var(--ease)}
+.opciones button{height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,138,31,.5);background:rgba(255,138,31,.08);color:var(--ambar2);font-size:13.5px;font-weight:600}
+.recos{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;animation:msgin .35s var(--ease)}
+.reco{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:var(--panel);border:1px solid var(--linea)}
+.reco .mini{flex:none;width:58px;height:58px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.reco .mini img{width:86%;height:86%;object-fit:contain}
+.reco .tx{flex:1;min-width:0}
+.reco b{display:block;font-family:var(--d);font-weight:600;font-size:15px;color:var(--ambar2)}
+.reco span{display:block;font-size:12.5px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reco .ag{flex:none;height:34px;padding:0 12px;border-radius:999px;background:var(--ambar);color:#fff;font-weight:700;font-size:12.5px}
+.reco .ag.en{background:rgba(255,138,31,.15);color:var(--ambar2)}
+.chat-pie{display:flex;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--linea)}
+.chat-pie input{flex:1;min-width:0;height:46px;border-radius:999px;border:1px solid var(--linea);background:var(--panel);padding:0 16px;font-size:16px;outline:none}
+.chat-pie input:focus{border-color:rgba(255,138,31,.6)}
+.chat-pie button{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ambar);color:#1a0d00}
+.chat-pie button svg{width:20px;height:20px}
+@media (min-width:1024px){
+  .comp-barra{left:auto;right:28px;bottom:104px;width:min(560px,calc(100vw - 56px))}
+  #hoja-comp{width:min(940px,94vw)}
+  .robot-btn{left:28px;bottom:28px;width:68px;height:68px}
+  .robot-globo{left:28px;bottom:108px}
+  .btn-fav{display:grid;margin-left:0}
+  .prod .acc button:hover{transform:scale(1.08)}
+  .opciones button:hover{background:rgba(255,138,31,.18)}
+  .pegar-cta:hover{background:rgba(255,138,31,.12)}
+}
 </style>
 </head>
 <body>
@@ -347,6 +466,7 @@ footer a{color:var(--texto);font-weight:600}
 <header><div class="cont">
   <a class="marca" href="#inicio" aria-label="Código Ámbar, inicio"><img src="img/escudo.png" alt=""><span>Código <em>Ámbar</em></span></a>
   <nav aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#equipamos">Equipamos</a><a href="#porque">Por qué nosotros</a><a href="#contacto">Contacto</a></nav>
+  <button class="btn-fav" id="abrir-fav" aria-label="Ver favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="fav-n" data-z>0</span></button>
   <button class="btn-cot" id="abrir-cot" aria-label="Ver mi cotización"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg><span class="txt">Cotización</span><span class="n" id="cuenta">0</span></button>
 </div></header>
 
@@ -396,6 +516,7 @@ footer a{color:var(--texto);font-weight:600}
           <div class="chips" id="chips"></div>
           <div class="colores" id="colores"></div>
         </div>
+        <button class="pegar-cta" id="pegar-cta"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 13l2 2 4-4"/></svg></span><span><b>¿Ya tienes cotización? Pégala aquí</b><span>La igualamos o la mejoramos</span></span><span class="fl">→</span></button>
         <div class="resumen"><span id="res"></span><span id="limpiar" hidden><button class="chip" style="height:30px">Limpiar filtros</button></span></div>
         <div class="rejilla" id="rejilla"></div>
         <div class="mas"><button class="boton sec" id="vermas" hidden>Ver más productos</button></div>
@@ -463,12 +584,41 @@ footer a{color:var(--texto);font-weight:600}
       </div>
       <label>Ciudad de entrega<input id="d-ciudad" autocomplete="address-level2" placeholder="Ej. Monterrey, N.L."></label>
     </div>
+    <div class="pegado" id="pegado"><b>¿Ya tienes cotización de otro proveedor?</b><p>Pégala aquí (productos, cantidades y precios) y te la igualamos o mejoramos.</p><textarea id="d-pegado" placeholder="Ej. 2 torretas LED rojo/azul de 120 cm – $5,800 c/u…"></textarea><small>¿La tienes en PDF o foto? Envíala en el mismo chat de WhatsApp después de mandar tu cotización.</small></div>
   </div>
   <div class="hoja-pie" id="cot-pie">
     <a class="boton wa" id="enviar-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar cotización por WhatsApp</a>
     <a class="boton sec" id="enviar-mail" href="#">Enviar por correo</a>
   </div>
 </section>
+
+<div class="comp-barra" id="comp-barra"><span class="t" id="comp-t">Comparar (0/3)</span><div class="mods" id="comp-mods"></div><button class="ir" id="comp-ir">Comparar</button></div>
+
+<section class="hoja" id="hoja-comp" role="dialog" aria-modal="true" aria-label="Comparador de productos">
+  <div class="hoja-cab"><h3>Comparador</h3><button class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="hoja-cuerpo"><div class="comp-tabla" id="comp-tabla"></div></div>
+</section>
+
+<section class="hoja chat" id="hoja-bot" role="dialog" aria-modal="true" aria-label="Asistente Código Ámbar">
+  <div class="hoja-cab"><img class="av" src="img/robot.jpg" alt=""><div><h3>Asistente Código Ámbar</h3><small>En línea · te ayudo a elegir tu equipo</small></div><button class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="hoja-cuerpo" id="chat-cuerpo"><div class="mensajes" id="mensajes"></div></div>
+  <form class="chat-pie" id="chat-form"><input id="chat-in" placeholder="Escribe tu unidad o lo que buscas…" autocomplete="off" enterkeyhint="send"><button aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</section>
+
+<button class="robot-btn" id="robot-btn" aria-label="Abrir asistente"><img src="img/robot.jpg" alt=""><span class="punto"></span></button>
+<div class="robot-globo" id="robot-globo">¡Hola! ¿Te ayudo a elegir el equipo para tu unidad?</div>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t">
+  <div class="caja">
+    <button class="x" id="pop-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="esc"><img src="img/escudo.png" alt=""></div>
+    <small>Garantía de mejor precio</small>
+    <h3 id="pop-t">Igualamos o <em>mejoramos</em> cualquier cotización</h3>
+    <p>¿Ya te cotizaron en otro lado? Pégala aquí y te damos el mismo precio o uno mejor.</p>
+    <div class="pts"><span>Hasta 5 años de garantía</span><span>Envío gratis</span><span>Asesoría experta</span></div>
+    <div class="botones"><button class="boton prim" id="pop-pegar">Pegar mi cotización</button><button class="boton sec" id="pop-ver">Ver catálogo</button></div>
+  </div>
+</div>
 
 <div class="aviso" id="aviso"></div>
 <div class="cursor" id="cursor" hidden></div>
@@ -481,7 +631,9 @@ footer a{color:var(--texto);font-weight:600}
   var WA="525549893248", CORREO="ventas@codigoambar.com", CLAVE="codigoambar-cotizacion";
   var P=window.PRODUCTOS, CATS=window.CATS, porId={};
   P.forEach(function(p){porId[p.id]=p});
-  var estado={cat:"todo",color:"",q:"",max:24};
+  var estado={cat:"todo",color:"",q:"",max:24,fav:false};
+  var favs={}; try{favs=JSON.parse(localStorage.getItem("codigoambar-favs")||"{}")||{}}catch(e){favs={}}
+  var comp=[];
   var cot={}; try{cot=JSON.parse(localStorage.getItem(CLAVE)||"{}")||{}}catch(e){cot={}}
 
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -512,11 +664,14 @@ footer a{color:var(--texto);font-weight:600}
   function conteo(id){return id==="todo"?P.length:P.filter(function(p){return p.c===id}).length}
   var lista=[{id:"todo",n:"Todo el catálogo"}].concat(CATS);
   $("#lat").innerHTML=lista.map(function(c){return '<button data-cat="'+c.id+'">'+esc(c.n)+'<small>'+conteo(c.id)+'</small></button>'}).join("");
-  $("#chips").innerHTML=lista.map(function(c){return '<button class="chip" data-cat="'+c.id+'">'+esc(c.id==="todo"?"Todo":c.n)+'</button>'}).join("");
+  var corazon='<svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+  $("#chips").innerHTML=lista.map(function(c){return '<button class="chip" data-cat="'+c.id+'">'+esc(c.id==="todo"?"Todo":c.n)+'</button>'}).join("")+'<button class="chip fav-chip" data-favfil>'+corazon+'Favoritos <span class="fn">0</span></button>';
+  $("#lat").insertAdjacentHTML("beforeend",'<button class="fav-lat" data-favfil>'+corazon.replace("<svg",'<svg style="display:inline"')+'Favoritos<small class="fn">0</small></button>');
 
   function filtrados(){
     var q=norm(estado.q).split(/\s+/).filter(Boolean);
     return P.filter(function(p){
+      if(estado.fav&&!favs[p.id])return false;
       if(estado.cat!=="todo"&&p.c!==estado.cat)return false;
       if(estado.color&&p.v!==estado.color)return false;
       if(q.length){var h=norm(p.m+" "+p.t+" "+p.s+" "+p.v+" "+(p.b||"")+" "+(CATS.find(function(c){return c.id===p.c})||{}).n);
@@ -533,7 +688,7 @@ footer a{color:var(--texto);font-weight:600}
   function tarjeta(p){
     var n=cot[p.id]||0;
     return '<article class="prod'+(n?" en":"")+'" data-id="'+p.id+'" style="--barra:'+(barra(p.v)||"")+'">'+
-      '<div class="foto" data-ver><img src="img/p/'+p.f+'.jpg" alt="'+esc(p.t)+' '+esc(p.m)+'" loading="lazy" width="280" height="280">'+(p.g?'<span class="gar">'+p.g+' años garantía</span>':'')+(n?'<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>':'')+'</div>'+
+      '<div class="foto" data-ver><img src="img/p/'+p.f+'.jpg" alt="'+esc(p.t)+' '+esc(p.m)+'" loading="lazy" width="280" height="280">'+(p.g?'<span class="gar">'+p.g+' años garantía</span>':'')+'<div class="acc"><button data-fav class="'+(favs[p.id]?"on":"")+'" aria-label="Guardar en favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button data-comp class="'+(comp.indexOf(p.id)>=0?"on":"")+'" aria-label="Comparar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg></button></div>'+(n?'<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>':'')+'</div>'+
       '<div class="info"><span class="mod">'+esc(p.m)+'</span><h3>'+esc(p.t)+'</h3>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+
       '<div class="agregar">'+(n?'<div class="contador"><button data-cmenos aria-label="Menos">−</button><output>'+n+'</output><button data-cmas aria-label="Más">+</button></div>':'<button data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Agregar</button>')+'</div></div></article>';
   }
@@ -542,17 +697,22 @@ footer a{color:var(--texto);font-weight:600}
     $$("[data-cat]").forEach(function(b){b.classList.toggle("on",b.dataset.cat===estado.cat)});
     pintarColores();
     var n=Math.min(r.length,estado.max);
-    $("#rejilla").innerHTML=r.length?r.slice(0,n).map(tarjeta).join(""):'<div class="vacio"><b>Sin resultados</b>Prueba con otra palabra o escríbenos: lo conseguimos.</div>';
+    $("#rejilla").innerHTML=r.length?r.slice(0,n).map(tarjeta).join(""):(estado.fav?'<div class="vacio"><b>Aún no tienes favoritos</b>Toca el corazón de cualquier producto para guardarlo aquí.</div>':'<div class="vacio"><b>Sin resultados</b>Prueba con otra palabra o escríbenos: lo conseguimos.</div>');
     $("#res").innerHTML="<b>"+r.length+"</b> producto"+(r.length===1?"":"s");
     $("#vermas").hidden=r.length<=n; $("#vermas").textContent="Ver más productos ("+(r.length-n)+")";
-    $("#limpiar").hidden=!(estado.cat!=="todo"||estado.color||estado.q);
+    $("#limpiar").hidden=!(estado.cat!=="todo"||estado.color||estado.q||estado.fav);
+    $$("[data-favfil]").forEach(function(b){b.classList.toggle("on",estado.fav)});
+    if(estado.fav){$$("[data-cat]").forEach(function(b){b.classList.remove("on")})}
   }
   function irCatalogo(){var y=$("#catalogo").getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:"smooth"})}
 
   document.addEventListener("click",function(e){
-    var b=e.target.closest("[data-cat]"); if(b){estado.cat=b.dataset.cat;estado.max=24;pintar();if(b.closest(".lateral"))irCatalogo();return}
+    var b=e.target.closest("[data-cat]"); if(b){estado.fav=false;estado.cat=b.dataset.cat;estado.max=24;pintar();if(b.closest(".lateral"))irCatalogo();return}
     var c=e.target.closest("[data-color]"); if(c&&c.closest("#colores")){estado.color=c.dataset.color;estado.max=24;pintar();return}
     var s=e.target.closest(".seg"); if(s){estado.cat=s.dataset.ir;estado.color=s.dataset.color||"";estado.q="";$("#q").value="";estado.max=24;pintar();irCatalogo();return}
+    var fv=e.target.closest("[data-fav]"); if(fv){alternarFav(+fv.closest(".prod").dataset.id);return}
+    var cp=e.target.closest("[data-comp]"); if(cp){alternarComp(+cp.closest(".prod").dataset.id);return}
+    var ff=e.target.closest("[data-favfil]"); if(ff){estado.fav=!estado.fav;if(estado.fav){estado.cat="todo";estado.color="";}estado.max=24;pintar();if(ff.closest(".lateral"))irCatalogo();return}
     var a=e.target.closest("[data-add]"); if(a){var id=+a.closest(".prod").dataset.id;alternar(id);return}
     var cm=e.target.closest("[data-cmas],[data-cmenos]"); if(cm){var id2=+cm.closest(".prod").dataset.id;
       if(cm.hasAttribute("data-cmas"))cot[id2]=Math.min(999,(cot[id2]||0)+1); else if(cot[id2]>1)cot[id2]--; else{alternar(id2);return}
@@ -560,7 +720,7 @@ footer a{color:var(--texto);font-weight:600}
     var f=e.target.closest("[data-ver]"); if(f){abrirDetalle(+f.closest(".prod").dataset.id);return}
     if(e.target.closest("[data-cerrar]")||e.target===$("#velo")){cerrar();return}
   });
-  $("#limpiar").addEventListener("click",function(){estado={cat:"todo",color:"",q:"",max:24};$("#q").value="";pintar()});
+  $("#limpiar").addEventListener("click",function(){estado={cat:"todo",color:"",q:"",max:24,fav:false};$("#q").value="";pintar()});
   $("#vermas").addEventListener("click",function(){estado.max+=24;pintar()});
   var tq;$("#q").addEventListener("input",function(e){clearTimeout(tq);tq=setTimeout(function(){estado.q=e.target.value;estado.max=24;pintar()},160)});
 
@@ -580,6 +740,8 @@ footer a{color:var(--texto);font-weight:600}
     guardar();actualizarCuenta(true);
     var card=$('.prod[data-id="'+id+'"]'); if(card)card.outerHTML=tarjeta(porId[id]);
     if($("#hoja-cot").classList.contains("ver"))pintarCot();
+    if($("#hoja-comp").classList.contains("ver"))pintarComp();
+    pintarRecos();
   }
 
   var detId=null, detCant=1;
@@ -601,7 +763,7 @@ footer a{color:var(--texto);font-weight:600}
 
   function pintarCot(){
     var ids=Object.keys(cot);
-    $("#datos").hidden=$("#cot-pie").hidden=!ids.length;
+    $("#datos").hidden=$("#cot-pie").hidden=!(ids.length||$("#d-pegado").value.trim()||pegarModo);
     $("#items").innerHTML=ids.length?ids.map(function(id){var p=porId[id];if(!p)return"";
       return '<div class="item" data-id="'+id+'"><div class="mini"><img src="img/p/'+p.f+'.jpg" alt=""></div><div><b>'+esc(p.m)+'</b><span>'+esc(p.t)+'</span></div><div class="der"><div class="paso"><button data-imenos aria-label="Menos">−</button><output>'+cot[id]+'</output><button data-imas aria-label="Más">+</button></div><button class="quitar" data-iquitar>Quitar</button></div></div>'}).join("")
       :'<div class="cot-vacia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/></svg><b>Tu cotización está vacía</b>Agrega productos del catálogo y te mandamos el mejor precio.</div>';
@@ -620,6 +782,8 @@ footer a{color:var(--texto);font-weight:600}
     Object.keys(cot).forEach(function(id){var p=porId[id];if(p)l.push("• "+cot[id]+" × "+p.m+" – "+p.t+(p.v?" ("+p.v+")":""))});
     var n=$("#d-nombre").value.trim(),em=$("#d-empresa").value.trim(),ci=$("#d-ciudad").value.trim(),tp=($('input[name="tipo"]:checked')||{}).value;
     l.push("");if(n)l.push("Nombre: "+n);if(em)l.push("Empresa: "+em);if(tp)l.push("Necesito: "+tp);if(ci)l.push("Ciudad de entrega: "+ci);
+    var pg=$("#d-pegado").value.trim(); if(pg){l.push("","📄 Cotización de otro proveedor para igualar o mejorar:",pg)}
+    if(!Object.keys(cot).length&&pg)l[0]="Hola Código Ámbar 👋, ya tengo una cotización y quiero que la igualen o mejoren.";
     l.push("","(Enviado desde el catálogo en línea)");return l.join("\n");
   }
   function enlaces(){
@@ -627,7 +791,8 @@ footer a{color:var(--texto);font-weight:600}
     $("#enviar-wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);
     $("#enviar-mail").href="mailto:"+CORREO+"?subject="+encodeURIComponent("Solicitud de cotización")+"&body="+encodeURIComponent(m);
   }
-  ["#d-nombre","#d-empresa","#d-ciudad"].forEach(function(s){$(s).addEventListener("input",enlaces)});
+  ["#d-nombre","#d-empresa","#d-ciudad","#d-pegado"].forEach(function(s){$(s).addEventListener("input",enlaces)});
+  $("#d-pegado").addEventListener("input",function(){if(!Object.keys(cot).length){$("#datos").hidden=$("#cot-pie").hidden=false}});
   $$('input[name="tipo"]').forEach(function(r){r.addEventListener("change",enlaces)});
 
   function abrir(sel){$$(".hoja").forEach(function(h){h.classList.remove("ver")});$(sel).classList.add("ver");$("#velo").classList.add("ver");document.body.style.overflow="hidden"}
@@ -651,6 +816,136 @@ footer a{color:var(--texto);font-weight:600}
     document.addEventListener("mouseover",function(e){cu.classList.toggle("grande",!!e.target.closest("a,button,.foto,input"))});
   }
 
+  /* ===== favoritos ===== */
+  function contarFav(){var n=Object.keys(favs).length;var e=$("#fav-n");e.textContent=n;if(n)e.removeAttribute("data-z");else e.setAttribute("data-z","");$$(".fn").forEach(function(x){x.textContent=n})}
+  function alternarFav(id){
+    if(favs[id]){delete favs[id];aviso("Quitado de favoritos")}else{favs[id]=1;aviso("♥ Guardado en favoritos")}
+    try{localStorage.setItem("codigoambar-favs",JSON.stringify(favs))}catch(e){}
+    contarFav();
+    if(estado.fav)pintar();else{var c=$('.prod[data-id="'+id+'"]');if(c)c.outerHTML=tarjeta(porId[id])}
+  }
+  $("#abrir-fav").addEventListener("click",function(){estado.fav=true;estado.cat="todo";estado.color="";estado.q="";$("#q").value="";estado.max=24;pintar();irCatalogo()});
+
+  /* ===== comparador ===== */
+  function alternarComp(id){
+    var i=comp.indexOf(id);
+    if(i>=0)comp.splice(i,1);
+    else{if(comp.length>=3){aviso("Máximo 3 productos para comparar");return}comp.push(id);aviso("Agregado al comparador ("+comp.length+"/3)")}
+    var c=$('.prod[data-id="'+id+'"]');if(c)c.outerHTML=tarjeta(porId[id]);
+    pintarCompBarra();
+  }
+  function pintarCompBarra(){
+    $("#comp-barra").classList.toggle("ver",comp.length>0);
+    $("#comp-t").textContent="Comparar ("+comp.length+"/3)";
+    $("#comp-mods").innerHTML=comp.map(function(id){return '<span>'+esc(porId[id].m)+'<button data-qcomp="'+id+'" aria-label="Quitar">×</button></span>'}).join("");
+    $("#comp-ir").disabled=comp.length<2;$("#comp-ir").textContent=comp.length<2?"Elige otro":"Comparar";
+  }
+  $("#comp-mods").addEventListener("click",function(e){var q=e.target.closest("[data-qcomp]");if(q)alternarComp(+q.dataset.qcomp)});
+  $("#comp-ir").addEventListener("click",function(){pintarComp();abrir("#hoja-comp")});
+  function pintarComp(){
+    var ps=comp.map(function(id){return porId[id]});
+    if(!ps.length){$("#comp-tabla").innerHTML='<div class="cot-vacia"><b>Sin productos</b>Toca el ícono de comparar en los productos.</div>';return}
+    var maxG=Math.max.apply(null,ps.map(function(p){return p.g||0}));
+    function fila(t,f){return '<tr><th>'+t+'</th>'+ps.map(function(p){return '<td>'+f(p)+'</td>'}).join("")+'</tr>'}
+    var catN=function(p){return esc((CATS.find(function(c){return c.id===p.c})||{}).n||"")};
+    $("#comp-tabla").innerHTML='<table>'+
+      '<tr><th></th>'+ps.map(function(p){return '<td><div class="cf"><img src="img/p/'+p.f+'.jpg" alt=""></div><div class="cm">'+esc(p.m)+'</div><button class="q" data-qcomp2="'+p.id+'">Quitar</button></td>'}).join("")+'</tr>'+
+      fila("Producto",function(p){return esc(p.t)})+
+      fila("Categoría",catN)+
+      fila("Color",function(p){return esc(p.v&&["Ámbar","Rojo","Rojo/Azul"].indexOf(p.v)>=0?p.v:"—")})+
+      fila("Detalles",function(p){return esc(p.s||"—")})+
+      fila("Garantía",function(p){return p.g?'<span class="'+(p.g===maxG&&ps.length>1?"mejor":"")+'">'+p.g+' años</span>':"—"})+
+      fila("Marca",function(p){return esc(p.b||"Código Ámbar")})+
+      fila("Envío",function(){return '<span class="si">Gratis</span>'})+
+      fila("",function(p){var n=cot[p.id];return '<div class="agregar" data-pid="'+p.id+'">'+(n?'<div class="contador"><button data-tmenos>−</button><output>'+n+'</output><button data-tmas>+</button></div>':'<button data-tadd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Agregar</button>')+'</div>'})+
+      '</table>';
+  }
+  $("#comp-tabla").addEventListener("click",function(e){
+    var q=e.target.closest("[data-qcomp2]");if(q){alternarComp(+q.dataset.qcomp2);pintarComp();if(!comp.length)cerrar();return}
+    var w=e.target.closest("[data-pid]");if(!w)return;var id=+w.dataset.pid;
+    if(e.target.closest("[data-tadd]"))alternar(id);
+    else if(e.target.closest("[data-tmas]")){cot[id]=Math.min(999,cot[id]+1);guardar();actualizarCuenta(false);pintarComp();var c=$('.prod[data-id="'+id+'"]');if(c)c.outerHTML=tarjeta(porId[id])}
+    else if(e.target.closest("[data-tmenos]")){if(cot[id]>1){cot[id]--;guardar();actualizarCuenta(false);pintarComp();var c2=$('.prod[data-id="'+id+'"]');if(c2)c2.outerHTML=tarjeta(porId[id])}else alternar(id)}
+  });
+
+  /* ===== pegar cotización ===== */
+  var pegarModo=false;
+  function abrirPegar(){pegarModo=true;pintarCot();abrir("#hoja-cot");setTimeout(function(){var t=$("#d-pegado");t.scrollIntoView({block:"center"});t.focus({preventScroll:true})},480)}
+  $("#pegar-cta").addEventListener("click",abrirPegar);
+
+  /* ===== aviso inicial: igualamos o mejoramos ===== */
+  function cerrarPop(){$("#pop").classList.remove("ver");try{sessionStorage.setItem("ca-pop","1")}catch(e){}}
+  $("#pop-x").addEventListener("click",cerrarPop);
+  $("#pop").addEventListener("click",function(e){if(e.target===$("#pop"))cerrarPop()});
+  $("#pop-ver").addEventListener("click",function(){cerrarPop();irCatalogo()});
+  $("#pop-pegar").addEventListener("click",function(){cerrarPop();abrirPegar()});
+  var visto=false;try{visto=!!sessionStorage.getItem("ca-pop")}catch(e){}
+  if(!visto)setTimeout(function(){if(!document.querySelector(".hoja.ver"))$("#pop").classList.add("ver")},2600);
+  addEventListener("keydown",function(e){if(e.key==="Escape")cerrarPop()});
+
+  /* ===== robot asistente ===== */
+  var UNIDADES={
+    patrulla:{n:"Patrulla",txt:"Para <b>patrulla</b> te recomiendo una torreta LED <b>rojo/azul</b>, una sirena de 100 W y una bocina de uso rudo. Estos son de los más pedidos:",sel:[["torretas","Rojo/Azul",2],["sirenas","",1],["bocinas","",1]],ver:{cat:"torretas",color:"Rojo/Azul"}},
+    ambulancia:{n:"Ambulancia / Rescate",txt:"Para <b>ambulancia o rescate</b> lo ideal son luces en <b>rojo</b> de alta visibilidad y una sirena potente. Mira estas opciones:",sel:[["torretas","Rojo",2],["emergencia","",1],["sirenas","",1]],ver:{cat:"torretas",color:"Rojo"}},
+    grua:{n:"Grúa / Auxilio vial",txt:"Para <b>grúa o auxilio vial</b> se usa luz <b>ámbar</b>: una torreta larga y estrobos para que te vean de lejos:",sel:[["torretas","Ámbar",2],["estrobos","",1],["barras","",1]],ver:{cat:"torretas",color:"Ámbar"}},
+    moto:{n:"Motopatrulla",txt:"Para <b>moto</b> tenemos torretas telescópicas, sirenas compactas y luces especiales para motopatrulla:",sel:[["moto","",4]],ver:{cat:"moto",color:""}},
+    montacargas:{n:"Montacargas / Industrial",txt:"Para <b>montacargas</b> e industria lo más usado es una <b>mini torreta ámbar</b> y una <b>alarma de reversa</b> por seguridad:",sel:[["mini","Ámbar",2],["reversa","",2]],ver:{cat:"mini",color:""}},
+    seguridad:{n:"Seguridad privada",txt:"Para <b>seguridad privada y flotillas</b> funcionan muy bien las luces de visera y parrilla, discretas y potentes:",sel:[["visera","",2],["parrilla","",1],["torretas","Ámbar",1]],ver:{cat:"visera",color:""}}
+  };
+  var CLAVES=[["patrulla",/patrull|polic|transit|seguridad p[uú]blica|rojo.?azul/],["ambulancia",/ambulan|rescat|param[eé]d|bombero|proteccion civil|protecci[oó]n civil|cruz roja/],["grua",/gr[uú]a|auxilio|vial|remolq|ambar|ámbar|construc|obra/],["moto",/moto/],["montacargas",/montacarg|industri|almac|bodega|reversa|forklift/],["seguridad",/privad|escolta|flotilla|custodia|valores/]];
+  var recos=[];
+  function elegir(cat,color,n,ya){return P.filter(function(p){return p.c===cat&&(!color||p.v===color)&&ya.indexOf(p.id)<0}).sort(function(a,b){return (b.g||0)-(a.g||0)}).slice(0,n).map(function(p){return p.id})}
+  function burbuja(html,quien){var d=document.createElement("div");d.className="msg "+(quien||"bot");d.innerHTML=html;$("#mensajes").appendChild(d);bajar();return d}
+  function bajar(){var c=$("#chat-cuerpo");setTimeout(function(){c.scrollTo({top:c.scrollHeight,behavior:"smooth"})},30)}
+  function bot(fn){var t=document.createElement("div");t.className="escribiendo";t.innerHTML="<i></i><i></i><i></i>";$("#mensajes").appendChild(t);bajar();setTimeout(function(){t.remove();fn()},650)}
+  function opciones(lista){var d=document.createElement("div");d.className="opciones";d.innerHTML=lista.map(function(o){return '<button data-op="'+o[0]+'">'+o[1]+'</button>'}).join("");$("#mensajes").appendChild(d);bajar()}
+  function menu(){opciones([["u:patrulla","🚓 Patrulla"],["u:ambulancia","🚑 Ambulancia"],["u:grua","🚛 Grúa"],["u:moto","🏍️ Moto"],["u:montacargas","🏭 Montacargas"],["u:seguridad","🛡️ Seguridad privada"],["info","Garantía y envíos"],["pegar","Ya tengo cotización"],["asesor","Hablar con un asesor"]])}
+  function htmlReco(id){var p=porId[id],en=!!cot[id];return '<div class="reco"><div class="mini"><img src="img/p/'+p.f+'.jpg" alt=""></div><div class="tx"><b>'+esc(p.m)+'</b><span>'+esc(p.t)+'</span></div><button class="ag'+(en?" en":"")+'" data-rid="'+id+'">'+(en?"✓ Agregado":"Agregar")+'</button></div>'}
+  function mostrarRecos(ids){var d=document.createElement("div");d.className="recos";d.innerHTML=ids.map(htmlReco).join("");$("#mensajes").appendChild(d);recos=recos.concat(ids);bajar()}
+  function pintarRecos(){$$("#mensajes [data-rid]").forEach(function(b){var en=!!cot[b.dataset.rid];b.classList.toggle("en",en);b.textContent=en?"✓ Agregado":"Agregar"})}
+  function unidad(k){
+    var u=UNIDADES[k],ids=[];u.sel.forEach(function(s){ids=ids.concat(elegir(s[0],s[1],s[2],ids))});
+    bot(function(){burbuja(u.txt);mostrarRecos(ids);opciones([["v:"+k,"Ver todo para "+u.n],["asesor:"+k,"Cotizar con un asesor"],["menu","Otra unidad"]])});
+  }
+  function buscar(t){
+    var q=norm(t).split(/\s+/).filter(function(w){return w.length>1});
+    var r=P.filter(function(p){var h=norm(p.m+" "+p.t+" "+p.s+" "+p.v+" "+(p.b||"")+" "+((CATS.find(function(c){return c.id===p.c})||{}).n||""));return q.every(function(w){return h.indexOf(w)>=0})});
+    if(!r.length)r=P.filter(function(p){var h=norm(p.m+" "+p.t+" "+p.s);return q.some(function(w){return w.length>3&&h.indexOf(w)>=0})});
+    return r;
+  }
+  function responder(t){
+    var n=norm(t);
+    for(var i=0;i<CLAVES.length;i++)if(CLAVES[i][1].test(n)){unidad(CLAVES[i][0]);return}
+    if(/garant|envio|envío|precio|pago|instal|cita|tiempo/.test(n)){info();return}
+    var r=buscar(t);
+    if(r.length){bot(function(){burbuja("Encontré <b>"+r.length+"</b> producto"+(r.length===1?"":"s")+" para “"+esc(t)+"”"+(r.length>4?". Te muestro los primeros:":":"));mostrarRecos(r.slice(0,4).map(function(p){return p.id}));
+      ultimaBusqueda=t;opciones([["b","Ver todos los resultados"],["asesor","Hablar con un asesor"],["menu","Volver al menú"]])})}
+    else bot(function(){burbuja("No encontré eso en el catálogo, pero seguro lo conseguimos. Un asesor te ayuda por WhatsApp en minutos.");opciones([["asesor","Hablar con un asesor"],["menu","Ver opciones"]])});
+  }
+  var ultimaBusqueda="";
+  function info(){bot(function(){burbuja("Todos nuestros equipos tienen <b>hasta 5 años de garantía</b> y <b>envío gratis</b> a todo el país. Si ya tienes una cotización de otro proveedor, <b>la igualamos o la mejoramos</b>. La atención en nuestras instalaciones es solo con cita previa.");opciones([["pegar","Pegar mi cotización"],["asesor","Hablar con un asesor"],["menu","Volver al menú"]])})}
+  function waAsesor(k){var u=k&&UNIDADES[k];return "https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Código Ámbar 👋, vengo del catálogo en línea"+(u?" y quiero equipar una unidad de tipo "+u.n:"")+". ¿Me ayudan con una cotización?")}
+  $("#mensajes").addEventListener("click",function(e){
+    var r=e.target.closest("[data-rid]");if(r){var id=+r.dataset.rid;if(!cot[id])alternar(id);else{abrir("#hoja-cot");pintarCot()}return}
+    var o=e.target.closest("[data-op]");if(!o)return;var v=o.dataset.op,tx=o.textContent;
+    o.parentNode.remove();burbuja(esc(tx),"yo");
+    if(v.indexOf("u:")===0)unidad(v.slice(2));
+    else if(v.indexOf("v:")===0){var u=UNIDADES[v.slice(2)];estado={cat:u.ver.cat,color:u.ver.color,q:"",max:24,fav:false};$("#q").value="";pintar();cerrar();setTimeout(irCatalogo,300)}
+    else if(v==="b"){estado={cat:"todo",color:"",q:ultimaBusqueda,max:24,fav:false};$("#q").value=ultimaBusqueda;pintar();cerrar();setTimeout(irCatalogo,300)}
+    else if(v.indexOf("asesor")===0){var k=v.split(":")[1];bot(function(){burbuja("¡Claro! Te paso con un asesor por WhatsApp 👇");var d=document.createElement("div");d.className="opciones";d.innerHTML='<a class="boton wa" style="height:46px;width:100%" target="_blank" rel="noopener" href="'+waAsesor(k)+'">Abrir WhatsApp</a>';$("#mensajes").appendChild(d);opciones([["menu","Volver al menú"]])})}
+    else if(v==="pegar"){abrirPegar()}
+    else if(v==="info")info();
+    else if(v==="menu")bot(function(){burbuja("¿Qué unidad quieres equipar?");menu()});
+  });
+  $("#chat-form").addEventListener("submit",function(e){e.preventDefault();var t=$("#chat-in").value.trim();if(!t)return;$("#chat-in").value="";$$("#mensajes .opciones").forEach(function(x){if(!x.querySelector("a"))x.remove()});burbuja(esc(t),"yo");responder(t)});
+  var chatIniciado=false;
+  function abrirBot(){$("#robot-globo").classList.remove("ver");abrir("#hoja-bot");
+    if(!chatIniciado){chatIniciado=true;bot(function(){burbuja("¡Hola! 👋 Soy el asistente de <b>Código Ámbar</b>. Dime qué unidad quieres equipar y te recomiendo el equipo ideal, o escríbeme el producto que buscas.");menu()})}}
+  $("#robot-btn").addEventListener("click",abrirBot);
+  $("#robot-globo").addEventListener("click",abrirBot);
+  setTimeout(function(){if(!document.querySelector(".hoja.ver")&&!$("#pop").classList.contains("ver"))$("#robot-globo").classList.add("ver");setTimeout(function(){$("#robot-globo").classList.remove("ver")},7000)},9000);
+
+  contarFav();pintarCompBarra();
   pintar();actualizarCuenta(false);
 })();
 </script>
