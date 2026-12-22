@@ -219,7 +219,7 @@ footer a{color:var(--texto);font-weight:600}
 .hoja-cuerpo{overflow-y:auto;padding:16px 18px;flex:1}
 .hoja-pie{padding:14px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--linea);display:grid;gap:8px}
 
-.det-foto{background:#fff;border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.det-foto{position:relative;background:#fff;border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
 .det-foto img{width:80%;height:80%;object-fit:contain}
 .det .mod{font-family:var(--d);font-size:24px;letter-spacing:.04em;color:var(--ambar2);margin-top:16px}
 .det h4{font-size:18px;font-weight:600;margin-top:4px;line-height:1.35}
@@ -283,7 +283,7 @@ footer a{color:var(--texto);font-weight:600}
 .subs.ver{opacity:1}
 @media (min-width:980px){.subs{left:auto;right:28px;bottom:26px;max-width:420px;text-align:left;font-size:14.5px}.sonido{right:24px;top:22px}}
 @media (hover:hover) and (pointer:fine){.sonido:hover{transform:translateY(-2px);border-color:var(--ambar)}}
-@media (max-width:379px){.btn-cot .txt{display:none}}
+@media (max-width:429px){.btn-cot .txt{display:none}.btn-cot{padding:0 12px}}
 @media (min-width:640px){
   .rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .confianza{grid-template-columns:repeat(3,1fr)}
@@ -335,6 +335,13 @@ footer a{color:var(--texto);font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){.luz{animation:none!important;opacity:.25!important}.revela{opacity:1;transform:none}html{scroll-behavior:auto}}
 
+.det-acc{position:absolute;right:10px;top:10px;z-index:2;display:flex;gap:8px}
+.det-acc button{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;background:#0b1528;color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 6px 16px -6px rgba(6,10,19,.5)}
+.det-acc button svg{width:17px;height:17px}
+.det-acc button.on{background:var(--ambar);color:#1a0d00}
+.det-acc .redondo{width:38px;padding:0;justify-content:center}
+.det-acc .redondo.on{background:#fff;color:#e8303a;border:1px solid #f3c1c4}
+.det-acc .redondo.on svg{fill:currentColor}
 /* ===== herramientas: favoritos, comparador, pegar cotización, aviso inicial, robot ===== */
 .prod .acc{position:absolute;right:8px;top:12px;z-index:3;display:flex;flex-direction:column;gap:6px}
 .prod .acc button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#33405a;box-shadow:0 4px 12px -4px rgba(6,10,19,.35);transition:transform .2s var(--ease),background .2s,color .2s}
@@ -343,7 +350,7 @@ footer a{color:var(--texto);font-weight:600}
 .prod .acc button.on[data-fav] svg{fill:currentColor}
 .prod .acc button.on[data-comp]{background:var(--ambar);color:#fff}
 .prod .acc button:active{transform:scale(.9)}
-.btn-fav{display:none;position:relative;width:44px;height:44px;border-radius:50%;place-items:center;border:1px solid var(--linea);background:rgba(6,10,19,.35);color:var(--texto);margin-left:auto;margin-right:8px}
+.btn-fav{position:relative;width:40px;height:40px;flex:none;display:grid;border-radius:50%;place-items:center;border:1px solid var(--linea);background:rgba(6,10,19,.35);color:var(--texto);margin-left:auto;margin-right:8px}
 .btn-fav svg{width:20px;height:20px}
 .btn-fav .n{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e8303a;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center}
 .btn-fav .n:empty,.btn-fav .n[data-z]{display:none}
@@ -375,11 +382,16 @@ footer a{color:var(--texto);font-weight:600}
 .comp-tabla .si{color:#4ade80;font-weight:700}
 .comp-tabla .mejor{color:var(--ambar2);font-weight:700}
 .comp-tabla td .agregar>button,.comp-tabla td .contador{height:38px}
-.comp-tabla .q{display:block;margin-top:8px;font-size:12px;color:var(--tenue);text-decoration:underline}
+.comp-tabla .q{display:inline-flex;align-items:center;margin-top:8px;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(232,48,58,.45);color:#ff8a8f;font-size:12px;font-weight:600}
+.comp-tabla .cf{position:relative}
+.comp-tabla .cx{position:absolute;right:6px;top:6px;width:28px;height:28px;border-radius:50%;background:#0b1528;color:#fff;font-size:17px;line-height:1;display:grid;place-items:center}
+.comp-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-size:13px;color:var(--suave)}
 /* pegar cotización */
 .pegado{margin-top:18px;padding:14px;border-radius:16px;border:1px dashed rgba(255,138,31,.5);background:rgba(255,138,31,.06)}
 .pegado b{display:block;font-family:var(--d);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
-.pegado p{font-size:12.5px;color:var(--suave);margin:4px 0 10px;line-height:1.45}
+.pegado p{font-size:13px;color:var(--suave);margin:4px 0 12px;line-height:1.5}
+.pegado p b{color:var(--texto);font-family:inherit;font-size:inherit;display:inline;text-transform:none;letter-spacing:0}
+.boton svg{flex:none}
 .pegado textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid var(--linea);background:var(--panel);padding:12px 14px;font:inherit;font-size:15px;color:var(--texto);resize:vertical;outline:none}
 .pegado textarea:focus{border-color:rgba(255,138,31,.6)}
 .pegado small{display:block;margin-top:8px;font-size:12px;color:var(--tenue)}
@@ -516,7 +528,7 @@ footer a{color:var(--texto);font-weight:600}
           <div class="chips" id="chips"></div>
           <div class="colores" id="colores"></div>
         </div>
-        <button class="pegar-cta" id="pegar-cta"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 13l2 2 4-4"/></svg></span><span><b>¿Ya tienes cotización? Pégala aquí</b><span>La igualamos o la mejoramos</span></span><span class="fl">→</span></button>
+        <button class="pegar-cta" id="pegar-cta"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 13l2 2 4-4"/></svg></span><span><b>¿Ya tienes una cotización?</b><span>Envíanosla en PDF o foto por WhatsApp y la igualamos o mejoramos</span></span><span class="fl">→</span></button>
         <div class="resumen"><span id="res"></span><span id="limpiar" hidden><button class="chip" style="height:30px">Limpiar filtros</button></span></div>
         <div class="rejilla" id="rejilla"></div>
         <div class="mas"><button class="boton sec" id="vermas" hidden>Ver más productos</button></div>
@@ -584,7 +596,7 @@ footer a{color:var(--texto);font-weight:600}
       </div>
       <label>Ciudad de entrega<input id="d-ciudad" autocomplete="address-level2" placeholder="Ej. Monterrey, N.L."></label>
     </div>
-    <div class="pegado" id="pegado"><b>¿Ya tienes cotización de otro proveedor?</b><p>Pégala aquí (productos, cantidades y precios) y te la igualamos o mejoramos.</p><textarea id="d-pegado" placeholder="Ej. 2 torretas LED rojo/azul de 120 cm – $5,800 c/u…"></textarea><small>¿La tienes en PDF o foto? Envíala en el mismo chat de WhatsApp después de mandar tu cotización.</small></div>
+    <div class="pegado" id="pegado"><b>¿Ya tienes cotización de otro proveedor?</b><p>Envíanosla en <b>PDF o foto</b> por WhatsApp y te la <b>igualamos o mejoramos</b>. Si también armaste tu cotización aquí, mándala primero y después adjunta tu PDF en el mismo chat.</p><a class="boton wa" id="wa-cotiz" target="_blank" rel="noopener" style="height:46px;width:100%;font-size:14.5px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar por WhatsApp</a></div>
   </div>
   <div class="hoja-pie" id="cot-pie">
     <a class="boton wa" id="enviar-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar cotización por WhatsApp</a>
@@ -614,9 +626,9 @@ footer a{color:var(--texto);font-weight:600}
     <div class="esc"><img src="img/escudo.png" alt=""></div>
     <small>Garantía de mejor precio</small>
     <h3 id="pop-t">Igualamos o <em>mejoramos</em> cualquier cotización</h3>
-    <p>¿Ya te cotizaron en otro lado? Pégala aquí y te damos el mismo precio o uno mejor.</p>
+    <p>¿Ya te cotizaron en otro lado? Envíanos tu cotización en PDF o foto por WhatsApp y te damos el mismo precio o uno mejor.</p>
     <div class="pts"><span>Hasta 5 años de garantía</span><span>Envío gratis</span><span>Asesoría experta</span></div>
-    <div class="botones"><button class="boton prim" id="pop-pegar">Pegar mi cotización</button><button class="boton sec" id="pop-ver">Ver catálogo</button></div>
+    <div class="botones"><button class="boton wa" id="pop-pegar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar mi cotización</button><button class="boton sec" id="pop-ver">Ver catálogo</button></div>
   </div>
 </div>
 
@@ -665,8 +677,8 @@ footer a{color:var(--texto);font-weight:600}
   var lista=[{id:"todo",n:"Todo el catálogo"}].concat(CATS);
   $("#lat").innerHTML=lista.map(function(c){return '<button data-cat="'+c.id+'">'+esc(c.n)+'<small>'+conteo(c.id)+'</small></button>'}).join("");
   var corazon='<svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
-  $("#chips").innerHTML=lista.map(function(c){return '<button class="chip" data-cat="'+c.id+'">'+esc(c.id==="todo"?"Todo":c.n)+'</button>'}).join("")+'<button class="chip fav-chip" data-favfil>'+corazon+'Favoritos <span class="fn">0</span></button>';
-  $("#lat").insertAdjacentHTML("beforeend",'<button class="fav-lat" data-favfil>'+corazon.replace("<svg",'<svg style="display:inline"')+'Favoritos<small class="fn">0</small></button>');
+  $("#chips").innerHTML=lista.map(function(c){return '<button class="chip" data-cat="'+c.id+'">'+esc(c.id==="todo"?"Todo":c.n)+'</button>'+(c.id==="todo"?'<button class="chip fav-chip" data-favfil>'+corazon+'Favoritos <span class="fn">0</span></button>':'')}).join("");
+  $("#lat").firstElementChild.insertAdjacentHTML("afterend",'<button class="fav-lat" data-favfil>'+corazon.replace("<svg",'<svg style="display:inline"')+'Favoritos<small class="fn">0</small></button>');
 
   function filtrados(){
     var q=norm(estado.q).split(/\s+/).filter(Boolean);
@@ -745,16 +757,19 @@ footer a{color:var(--texto);font-weight:600}
   }
 
   var detId=null, detCant=1;
+  var icComp='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg>',icFav='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
   function abrirDetalle(id){
     var p=porId[id];detId=id;detCant=cot[id]||1;
     var cat=(CATS.find(function(c){return c.id===p.c})||{}).n;
-    $("#det").innerHTML='<div class="det-foto"><img src="img/p/'+p.f+'.jpg" alt="'+esc(p.t)+'"></div><div class="mod">'+esc(p.m)+'</div><h4>'+esc(p.t)+'</h4>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+
+    $("#det").innerHTML='<div class="det-foto"><div class="det-acc"><button data-dcomp class="'+(comp.indexOf(id)>=0?"on":"")+'">'+icComp+'<span>'+(comp.indexOf(id)>=0?"En comparador":"Comparar")+'</span></button><button data-dfav class="redondo'+(favs[id]?" on":"")+'" aria-label="Favorito">'+icFav+'</button></div><img src="img/p/'+p.f+'.jpg" alt="'+esc(p.t)+'"></div><div class="mod">'+esc(p.m)+'</div><h4>'+esc(p.t)+'</h4>'+(p.s?'<p>'+esc(p.s)+'</p>':'')+
       '<div class="etiquetas"><span>'+esc(cat)+'</span>'+(p.v?'<span>'+esc(p.v)+'</span>':'')+(p.g?'<span class="a">'+p.g+' años de garantía</span>':'')+(p.b?'<span>'+esc(p.b)+'</span>':'')+'<span class="a">Envío gratis</span></div>'+
       '<div class="cant"><span>Cantidad</span><div class="paso"><button data-menos aria-label="Menos">−</button><output id="det-n">'+detCant+'</output><button data-mas aria-label="Más">+</button></div></div>';
     $("#det-agregar").textContent=cot[id]?"Actualizar cotización":"Agregar a mi cotización";
     abrir("#hoja-det");
   }
   $("#det").addEventListener("click",function(e){
+    if(e.target.closest("[data-dcomp]")){alternarComp(detId);var on=comp.indexOf(detId)>=0,b=e.target.closest("[data-dcomp]");b.classList.toggle("on",on);b.querySelector("span").textContent=on?"En comparador":"Comparar";return}
+    if(e.target.closest("[data-dfav]")){alternarFav(detId);e.target.closest("[data-dfav]").classList.toggle("on",!!favs[detId]);return}
     if(e.target.closest("[data-mas]"))detCant=Math.min(999,detCant+1);
     else if(e.target.closest("[data-menos]"))detCant=Math.max(1,detCant-1); else return;
     $("#det-n").textContent=detCant;
@@ -763,7 +778,7 @@ footer a{color:var(--texto);font-weight:600}
 
   function pintarCot(){
     var ids=Object.keys(cot);
-    $("#datos").hidden=$("#cot-pie").hidden=!(ids.length||$("#d-pegado").value.trim()||pegarModo);
+    $("#datos").hidden=$("#cot-pie").hidden=!ids.length;
     $("#items").innerHTML=ids.length?ids.map(function(id){var p=porId[id];if(!p)return"";
       return '<div class="item" data-id="'+id+'"><div class="mini"><img src="img/p/'+p.f+'.jpg" alt=""></div><div><b>'+esc(p.m)+'</b><span>'+esc(p.t)+'</span></div><div class="der"><div class="paso"><button data-imenos aria-label="Menos">−</button><output>'+cot[id]+'</output><button data-imas aria-label="Más">+</button></div><button class="quitar" data-iquitar>Quitar</button></div></div>'}).join("")
       :'<div class="cot-vacia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/></svg><b>Tu cotización está vacía</b>Agrega productos del catálogo y te mandamos el mejor precio.</div>';
@@ -782,8 +797,6 @@ footer a{color:var(--texto);font-weight:600}
     Object.keys(cot).forEach(function(id){var p=porId[id];if(p)l.push("• "+cot[id]+" × "+p.m+" – "+p.t+(p.v?" ("+p.v+")":""))});
     var n=$("#d-nombre").value.trim(),em=$("#d-empresa").value.trim(),ci=$("#d-ciudad").value.trim(),tp=($('input[name="tipo"]:checked')||{}).value;
     l.push("");if(n)l.push("Nombre: "+n);if(em)l.push("Empresa: "+em);if(tp)l.push("Necesito: "+tp);if(ci)l.push("Ciudad de entrega: "+ci);
-    var pg=$("#d-pegado").value.trim(); if(pg){l.push("","📄 Cotización de otro proveedor para igualar o mejorar:",pg)}
-    if(!Object.keys(cot).length&&pg)l[0]="Hola Código Ámbar 👋, ya tengo una cotización y quiero que la igualen o mejoren.";
     l.push("","(Enviado desde el catálogo en línea)");return l.join("\n");
   }
   function enlaces(){
@@ -791,8 +804,7 @@ footer a{color:var(--texto);font-weight:600}
     $("#enviar-wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);
     $("#enviar-mail").href="mailto:"+CORREO+"?subject="+encodeURIComponent("Solicitud de cotización")+"&body="+encodeURIComponent(m);
   }
-  ["#d-nombre","#d-empresa","#d-ciudad","#d-pegado"].forEach(function(s){$(s).addEventListener("input",enlaces)});
-  $("#d-pegado").addEventListener("input",function(){if(!Object.keys(cot).length){$("#datos").hidden=$("#cot-pie").hidden=false}});
+  ["#d-nombre","#d-empresa","#d-ciudad"].forEach(function(s){$(s).addEventListener("input",enlaces)});
   $$('input[name="tipo"]').forEach(function(r){r.addEventListener("change",enlaces)});
 
   function abrir(sel){$$(".hoja").forEach(function(h){h.classList.remove("ver")});$(sel).classList.add("ver");$("#velo").classList.add("ver");document.body.style.overflow="hidden"}
@@ -819,7 +831,7 @@ footer a{color:var(--texto);font-weight:600}
   /* ===== favoritos ===== */
   function contarFav(){var n=Object.keys(favs).length;var e=$("#fav-n");e.textContent=n;if(n)e.removeAttribute("data-z");else e.setAttribute("data-z","");$$(".fn").forEach(function(x){x.textContent=n})}
   function alternarFav(id){
-    if(favs[id]){delete favs[id];aviso("Quitado de favoritos")}else{favs[id]=1;aviso("♥ Guardado en favoritos")}
+    if(favs[id]){delete favs[id];aviso("Quitado de favoritos")}else{favs[id]=1;aviso("♥ Guardado · lo ves en «Favoritos»")}
     try{localStorage.setItem("codigoambar-favs",JSON.stringify(favs))}catch(e){}
     contarFav();
     if(estado.fav)pintar();else{var c=$('.prod[data-id="'+id+'"]');if(c)c.outerHTML=tarjeta(porId[id])}
@@ -849,7 +861,7 @@ footer a{color:var(--texto);font-weight:600}
     function fila(t,f){return '<tr><th>'+t+'</th>'+ps.map(function(p){return '<td>'+f(p)+'</td>'}).join("")+'</tr>'}
     var catN=function(p){return esc((CATS.find(function(c){return c.id===p.c})||{}).n||"")};
     $("#comp-tabla").innerHTML='<table>'+
-      '<tr><th></th>'+ps.map(function(p){return '<td><div class="cf"><img src="img/p/'+p.f+'.jpg" alt=""></div><div class="cm">'+esc(p.m)+'</div><button class="q" data-qcomp2="'+p.id+'">Quitar</button></td>'}).join("")+'</tr>'+
+      '<tr><th></th>'+ps.map(function(p){return '<td><div class="cf"><img src="img/p/'+p.f+'.jpg" alt=""><button class="cx" data-qcomp2="'+p.id+'" aria-label="Quitar del comparador">×</button></div><div class="cm">'+esc(p.m)+'</div><button class="q" data-qcomp2="'+p.id+'">✕ Quitar</button></td>'}).join("")+'</tr>'+
       fila("Producto",function(p){return esc(p.t)})+
       fila("Categoría",catN)+
       fila("Color",function(p){return esc(p.v&&["Ámbar","Rojo","Rojo/Azul"].indexOf(p.v)>=0?p.v:"—")})+
@@ -858,9 +870,10 @@ footer a{color:var(--texto);font-weight:600}
       fila("Marca",function(p){return esc(p.b||"Código Ámbar")})+
       fila("Envío",function(){return '<span class="si">Gratis</span>'})+
       fila("",function(p){var n=cot[p.id];return '<div class="agregar" data-pid="'+p.id+'">'+(n?'<div class="contador"><button data-tmenos>−</button><output>'+n+'</output><button data-tmas>+</button></div>':'<button data-tadd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Agregar</button>')+'</div>'})+
-      '</table>';
+      '</table>'+'<div class="comp-pie">'+(ps.length<3?'<span>Puedes agregar '+(3-ps.length)+' producto'+(ps.length===2?"":"s")+' más desde el catálogo.</span>':'<span>Comparando 3 de 3 productos.</span>')+'<button class="boton sec" id="comp-vaciar" style="height:42px;font-size:13.5px">Vaciar comparador</button></div>';
   }
   $("#comp-tabla").addEventListener("click",function(e){
+    if(e.target.closest("#comp-vaciar")){comp.slice().forEach(function(id){alternarComp(id)});cerrar();aviso("Comparador vacío");return}
     var q=e.target.closest("[data-qcomp2]");if(q){alternarComp(+q.dataset.qcomp2);pintarComp();if(!comp.length)cerrar();return}
     var w=e.target.closest("[data-pid]");if(!w)return;var id=+w.dataset.pid;
     if(e.target.closest("[data-tadd]"))alternar(id);
@@ -869,8 +882,9 @@ footer a{color:var(--texto);font-weight:600}
   });
 
   /* ===== pegar cotización ===== */
-  var pegarModo=false;
-  function abrirPegar(){pegarModo=true;pintarCot();abrir("#hoja-cot");setTimeout(function(){var t=$("#d-pegado");t.scrollIntoView({block:"center"});t.focus({preventScroll:true})},480)}
+  var WA_COT="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Código Ámbar 👋, tengo una cotización de otro proveedor y quiero que la igualen o mejoren. Se las envío en este chat:");
+  $("#wa-cotiz").href=WA_COT;
+  function abrirPegar(){window.open(WA_COT,"_blank","noopener")}
   $("#pegar-cta").addEventListener("click",abrirPegar);
 
   /* ===== aviso inicial: igualamos o mejoramos ===== */
@@ -899,7 +913,7 @@ footer a{color:var(--texto);font-weight:600}
   function bajar(){var c=$("#chat-cuerpo");setTimeout(function(){c.scrollTo({top:c.scrollHeight,behavior:"smooth"})},30)}
   function bot(fn){var t=document.createElement("div");t.className="escribiendo";t.innerHTML="<i></i><i></i><i></i>";$("#mensajes").appendChild(t);bajar();setTimeout(function(){t.remove();fn()},650)}
   function opciones(lista){var d=document.createElement("div");d.className="opciones";d.innerHTML=lista.map(function(o){return '<button data-op="'+o[0]+'">'+o[1]+'</button>'}).join("");$("#mensajes").appendChild(d);bajar()}
-  function menu(){opciones([["u:patrulla","🚓 Patrulla"],["u:ambulancia","🚑 Ambulancia"],["u:grua","🚛 Grúa"],["u:moto","🏍️ Moto"],["u:montacargas","🏭 Montacargas"],["u:seguridad","🛡️ Seguridad privada"],["info","Garantía y envíos"],["pegar","Ya tengo cotización"],["asesor","Hablar con un asesor"]])}
+  function menu(){opciones([["u:patrulla","🚓 Patrulla"],["u:ambulancia","🚑 Ambulancia"],["u:grua","🚛 Grúa"],["u:moto","🏍️ Moto"],["u:montacargas","🏭 Montacargas"],["u:seguridad","🛡️ Seguridad privada"],["info","Garantía y envíos"],["pegar","Ya tengo una cotización"],["asesor","Hablar con un asesor"]])}
   function htmlReco(id){var p=porId[id],en=!!cot[id];return '<div class="reco"><div class="mini"><img src="img/p/'+p.f+'.jpg" alt=""></div><div class="tx"><b>'+esc(p.m)+'</b><span>'+esc(p.t)+'</span></div><button class="ag'+(en?" en":"")+'" data-rid="'+id+'">'+(en?"✓ Agregado":"Agregar")+'</button></div>'}
   function mostrarRecos(ids){var d=document.createElement("div");d.className="recos";d.innerHTML=ids.map(htmlReco).join("");$("#mensajes").appendChild(d);recos=recos.concat(ids);bajar()}
   function pintarRecos(){$$("#mensajes [data-rid]").forEach(function(b){var en=!!cot[b.dataset.rid];b.classList.toggle("en",en);b.textContent=en?"✓ Agregado":"Agregar"})}
@@ -923,7 +937,7 @@ footer a{color:var(--texto);font-weight:600}
     else bot(function(){burbuja("No encontré eso en el catálogo, pero seguro lo conseguimos. Un asesor te ayuda por WhatsApp en minutos.");opciones([["asesor","Hablar con un asesor"],["menu","Ver opciones"]])});
   }
   var ultimaBusqueda="";
-  function info(){bot(function(){burbuja("Todos nuestros equipos tienen <b>hasta 5 años de garantía</b> y <b>envío gratis</b> a todo el país. Si ya tienes una cotización de otro proveedor, <b>la igualamos o la mejoramos</b>. La atención en nuestras instalaciones es solo con cita previa.");opciones([["pegar","Pegar mi cotización"],["asesor","Hablar con un asesor"],["menu","Volver al menú"]])})}
+  function info(){bot(function(){burbuja("Todos nuestros equipos tienen <b>hasta 5 años de garantía</b> y <b>envío gratis</b> a todo el país. Si ya tienes una cotización de otro proveedor, <b>la igualamos o la mejoramos</b>. La atención en nuestras instalaciones es solo con cita previa.");opciones([["pegar","Enviar mi cotización"],["asesor","Hablar con un asesor"],["menu","Volver al menú"]])})}
   function waAsesor(k){var u=k&&UNIDADES[k];return "https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Código Ámbar 👋, vengo del catálogo en línea"+(u?" y quiero equipar una unidad de tipo "+u.n:"")+". ¿Me ayudan con una cotización?")}
   $("#mensajes").addEventListener("click",function(e){
     var r=e.target.closest("[data-rid]");if(r){var id=+r.dataset.rid;if(!cot[id])alternar(id);else{abrir("#hoja-cot");pintarCot()}return}
@@ -933,7 +947,7 @@ footer a{color:var(--texto);font-weight:600}
     else if(v.indexOf("v:")===0){var u=UNIDADES[v.slice(2)];estado={cat:u.ver.cat,color:u.ver.color,q:"",max:24,fav:false};$("#q").value="";pintar();cerrar();setTimeout(irCatalogo,300)}
     else if(v==="b"){estado={cat:"todo",color:"",q:ultimaBusqueda,max:24,fav:false};$("#q").value=ultimaBusqueda;pintar();cerrar();setTimeout(irCatalogo,300)}
     else if(v.indexOf("asesor")===0){var k=v.split(":")[1];bot(function(){burbuja("¡Claro! Te paso con un asesor por WhatsApp 👇");var d=document.createElement("div");d.className="opciones";d.innerHTML='<a class="boton wa" style="height:46px;width:100%" target="_blank" rel="noopener" href="'+waAsesor(k)+'">Abrir WhatsApp</a>';$("#mensajes").appendChild(d);opciones([["menu","Volver al menú"]])})}
-    else if(v==="pegar"){abrirPegar()}
+    else if(v==="pegar"){bot(function(){burbuja("¡Perfecto! Envíanos tu cotización en <b>PDF o foto</b> por WhatsApp y te la <b>igualamos o mejoramos</b> 💪");var d=document.createElement("div");d.className="opciones";d.innerHTML='<a class="boton wa" style="height:46px;width:100%" target="_blank" rel="noopener" href="'+WA_COT+'">Enviar mi cotización por WhatsApp</a>';$("#mensajes").appendChild(d);opciones([["menu","Volver al menú"]])})}
     else if(v==="info")info();
     else if(v==="menu")bot(function(){burbuja("¿Qué unidad quieres equipar?");menu()});
   });
