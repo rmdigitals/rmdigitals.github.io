@@ -553,7 +553,7 @@ $$(".rap button").forEach(function(b){b.addEventListener("click",function(){var 
 function addNota(){var t=$("#n-txt").value.trim();if(!t)return;actual.notas.push({t:t,f:hoyISO(0)});$("#n-txt").value="";if(actual.estado==="enviada"||actual.estado==="recibida")actual.estado="seguimiento";pintarSeg();auto()}
 $("#n-add").addEventListener("click",addNota);$("#n-txt").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addNota()}});
 $("#b-dup").addEventListener("click",function(){var o=actual;var c=JSON.parse(JSON.stringify(o));c.id="c"+Date.now().toString(36);c.folio=DB.cfg.prefijo+String(DB.cfg.sig);DB.cfg.sig++;c.fecha=hoyISO(0);c.estado="borrador";c.prox="";c.notas=[];DB.cots.push(c);guardar();actual=c;pintarEditor();scrollTo({top:0,behavior:"smooth"});aviso("Duplicada como "+c.folio)});
-$("#b-del").addEventListener("click",function(){if(!confirm("¿Eliminar la cotización "+actual.folio+"? No se puede deshacer."))return;var c=actual;DB.cots=DB.cots.filter(function(x){return x!==c});actual=null;guardar();vista("lista");aviso("Cotización eliminada")});
+$("#b-del").addEventListener("click",function(){if(!confirm("¿Eliminar la cotización "+actual.folio+"? No se puede deshacer."))return;var c=actual;idbDel(c.id);DB.cots=DB.cots.filter(function(x){return x!==c});actual=null;guardar();vista("lista");aviso("Cotización eliminada")});
 function nomCorto(c){return (c.cli.nom||"").trim().split(/\s+/)[0]||""}
 function msgEnvio(c){return "Hola "+nomCorto(c)+", te comparto tu cotización "+c.folio+" por "+dinero(calc(c).tot)+" (IVA incluido). Vigencia de "+c.vig+" días. Cualquier duda aquí estoy 🙌"}
 function msgRecordatorio(c){return "Hola "+nomCorto(c)+", ¿qué tal? Te escribo para dar seguimiento a tu cotización "+c.folio+" por "+dinero(calc(c).tot)+". ¿Tienes alguna duda o te la apartamos? 🙌"}
@@ -618,7 +618,7 @@ $("#p-ok").addEventListener("click",function(){if(!detectados.length){aviso("Peg
   var sinP=$$('.part [data-k="precio"]').find(function(i){return !i.value});if(sinP)setTimeout(function(){sinP.scrollIntoView({behavior:"smooth",block:"center"});sinP.focus()},350)});
 
 /* ---------- PDF ---------- */
-var pdfBlob=null,pdfDe=null;
+var pdfBlob=null,pdfDe=null,generando=false;
 function validar(c){if(!c.cli.nom.trim()){aviso("Escribe el nombre del cliente");$("#c-nom").focus();return false}
   var ok=c.partidas.filter(function(p){return p.m||p.desc});if(!ok.length){aviso("Agrega al menos una partida");return false}
   var sc=ok.find(function(p){return !(+p.cant>=1)});if(sc){aviso("La cantidad de "+(sc.m||"una partida")+" debe ser 1 o más");return false}
@@ -666,13 +666,13 @@ var MOVIL=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.plat
 function conTiempo(pr,ms){return Promise.race([pr,new Promise(function(_,no){setTimeout(function(){no(new Error("tiempo"))},ms)})])}
 function generarPDF(c,prog){
   if(!window.html2canvas||!window.jspdf)return Promise.reject(new Error("libs"));
-  var pags=construirPaginas(c),n=pags.length,ESC=MOVIL?1.6:2.2;
+  var pags=construirPaginas(c),n=pags.length,ESC=(c&&c.__baja)?1.2:(MOVIL?1.6:2.2);
   return conTiempo(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),5000).catch(function(){}).then(function(){return esperarImgs($("#pdf-root"))}).then(function(){
     var doc=new window.jspdf.jsPDF({orientation:"p",unit:"pt",format:"letter",compress:true}),imgs=[],cadena=Promise.resolve();
     pags.forEach(function(pg,i){cadena=cadena.then(function(){
       if(prog)prog(i+1,n);
       return new Promise(function(ok){setTimeout(ok,30)}).then(function(){
-        return conTiempo(html2canvas(pg,{scale:ESC,useCORS:true,backgroundColor:"#ffffff",logging:false,imageTimeout:8000,removeContainer:true}),30000)
+        return conTiempo(html2canvas(pg,{scale:ESC,useCORS:true,backgroundColor:"#ffffff",logging:false,imageTimeout:8000,removeContainer:true,ignoreElements:function(el){return el.tagName==="SCRIPT"||el.tagName==="IFRAME"||(el!==document.body&&el!==document.documentElement&&el.closest&&!el.closest("head")&&!el.contains(pg)&&!pg.contains(el))}}),30000)
       }).then(function(cv){
         var u=cv.toDataURL("image/jpeg",.88);cv.width=1;cv.height=1;pg.remove();
         if(u.length<5000)throw new Error("vacia");
@@ -681,11 +681,19 @@ function generarPDF(c,prog){
     return cadena.then(function(){$("#pdf-root").innerHTML="";return{blob:doc.output("blob"),imgs:imgs}});
   }).catch(function(e){$("#pdf-root").innerHTML="";throw e});
 }
+/* cache de PDFs ya generados (IndexedDB): abrir una cotizacion guardada es instantaneo si no cambio */
+var IDBP=null;function idb(){if(IDBP)return IDBP;IDBP=new Promise(function(ok,no){try{var r=indexedDB.open("ca-cot-pdf",1);r.onupgradeneeded=function(){r.result.createObjectStore("pdf")};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}}catch(e){no(e)}});return IDBP}
+function idbGet(k){return idb().then(function(d){return new Promise(function(ok){var q=d.transaction("pdf").objectStore("pdf").get(k);q.onsuccess=function(){ok(q.result||null)};q.onerror=function(){ok(null)}})}).catch(function(){return null})}
+function idbPut(k,v){return idb().then(function(d){return new Promise(function(ok){var t=d.transaction("pdf","readwrite");t.objectStore("pdf").put(v,k);t.oncomplete=ok;t.onerror=ok})}).catch(function(){})}
+function idbDel(k){return idb().then(function(d){d.transaction("pdf","readwrite").objectStore("pdf").delete(k)}).catch(function(){})}
+function huella(c){var x=JSON.stringify([c.folio,c.fecha,c.cli,c.vig,c.fotos,c.partidas,DB.cfg.frase,DB.cfg.web,DB.cfg.tel,DB.cfg.folioLbl,DB.cfg.ivaIncl,DB.cfg.cond,DB.cfg.firma,MOVIL]);var h=0;for(var i=0;i<x.length;i++){h=(h*31+x.charCodeAt(i))|0}return h+":"+x.length}
+function obtenerPDF(c,prog){var h=huella(c);return idbGet(c.id).then(function(v){if(v&&v.h===h&&v.blob)return{blob:v.blob,imgs:v.imgs,cache:true};
+  return generarPDF(c,prog).catch(function(){var c2=Object.assign({},c,{__baja:true});return generarPDF(c2,prog)}).then(function(r){idbPut(c.id,{h:h,blob:r.blob,imgs:r.imgs});return r})})}
 function nombreArchivo(c){return ("Cotizacion "+c.folio+" "+(c.cli.nom||"")).replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g," ").trim()+".pdf"}
 function verPDF(){var c=actual;if(!validar(c))return;pdfBlob=null;pdfDe=c;$("#pdf-folio").textContent=c.folio;$("#pdf-l").textContent="Así la va a recibir "+(nomCorto(c)||"tu cliente")+". Total: "+dinero(calc(c).tot);
   $("#pdf-prev").innerHTML='<div class="cargando"><div class="giro"></div><span>Generando PDF…</span></div>';abrirHoja("#h-pdf");
-  generarPDF(c,function(i,n){var t=$("#pdf-prev .cargando");if(t)t.lastChild.textContent=n>1?"Generando página "+i+" de "+n+"…":"Generando PDF…"}).then(function(r){pdfBlob=r.blob;$("#pdf-prev").innerHTML=r.imgs.map(function(u,i){return '<img src="'+u+'" alt="Página '+(i+1)+'">'}).join("")}).catch(function(){$("#pdf-prev").innerHTML='<div class="vacio">No se pudo generar el PDF. <button class="btn chico" style="margin-top:10px" id="pdf-re">Intentar de nuevo</button></div>';$("#pdf-re").addEventListener("click",verPDF)})}
-var generando=false;$("#b-pdf").addEventListener("click",function(){if(generando)return;verPDF()});
+  generando=true;obtenerPDF(c,function(i,n){var t=$("#pdf-prev .cargando");if(t)t.lastChild.textContent=n>1?"Generando página "+i+" de "+n+"…":"Generando PDF…"}).then(function(r){generando=false;pdfBlob=r.blob;$("#pdf-prev").innerHTML=r.imgs.map(function(u,i){return '<img src="'+u+'" alt="Página '+(i+1)+'">'}).join("")}).catch(function(){generando=false;$("#pdf-prev").innerHTML='<div class="vacio">No se pudo generar el PDF. <button class="btn chico" style="margin-top:10px" id="pdf-re">Intentar de nuevo</button></div>';$("#pdf-re").addEventListener("click",verPDF)})}
+$("#b-pdf").addEventListener("click",function(){if(generando)return;verPDF()});
 function descargar(blob,nom){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=nom;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)}
 function marcarEnviada(c){if(c.estado==="borrador"){c.estado="enviada";if(!c.prox)c.prox=hoyISO(2)}guardar();if(actual===c){pintarSeg();pintarCab()}}
 function enviar(c,blob){var file=new File([blob],nombreArchivo(c),{type:"application/pdf"}),txt=msgEnvio(c);
@@ -695,7 +703,7 @@ $("#pdf-desc").addEventListener("click",function(){if(!pdfBlob){aviso("Espera, s
 $("#pdf-env").addEventListener("click",function(){if(!pdfBlob){aviso("Espera, se está generando…");return}enviar(pdfDe,pdfBlob)});
 $("#b-env").addEventListener("click",function(){var c=actual;if(!validar(c))return;
   if(pdfBlob&&pdfDe===c&&false){enviar(c,pdfBlob);return}
-  aviso("Preparando PDF…");generarPDF(c,function(i,n){if(n>1)aviso("Preparando página "+i+" de "+n+"…")}).then(function(r){pdfBlob=r.blob;pdfDe=c;enviar(c,r.blob)}).catch(function(){aviso("No se pudo generar el PDF")})});
+  aviso("Preparando PDF…");obtenerPDF(c,function(i,n){if(n>1)aviso("Preparando página "+i+" de "+n+"…")}).then(function(r){pdfBlob=r.blob;pdfDe=c;enviar(c,r.blob)}).catch(function(){aviso("No se pudo generar el PDF")})});
 
 /* ---------- ajustes ---------- */
 function pintarAjustes(){$$("[data-cfg]").forEach(function(el){var v=DB.cfg[el.dataset.cfg];if(el.type==="checkbox")el.checked=!!v;else el.value=v==null?"":v})}
